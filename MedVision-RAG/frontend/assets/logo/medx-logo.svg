@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="MedX AI Logo">
+  <defs>
+    <linearGradient id="medxGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#073B63"/>
+      <stop offset="55%" stop-color="#0B628F"/>
+      <stop offset="100%" stop-color="#19B5D8"/>
+    </linearGradient>
+    <linearGradient id="medxCyan" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#36C7E5"/>
+      <stop offset="100%" stop-color="#159A9C"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Medical Shield / Frame -->
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="url(#medxGrad)"/>
+  <rect x="2.75" y="4.75" width="38.5" height="38.5" rx="10.25" stroke="#36C7E5" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Diagnostic Cross + AI Neural Nodes -->
+  <path d="M22 13V35M11 24H33" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M15 17L29 31M29 17L15 31" stroke="#36C7E5" stroke-width="2" stroke-linecap="round" stroke-opacity="0.9"/>
+  <circle cx="22" cy="24" r="4" fill="#073B63" stroke="#36C7E5" stroke-width="2"/>
+  <circle cx="22" cy="24" r="1.5" fill="#FFFFFF"/>
+  <!-- Brand Wordmark -->
+  <text x="54" y="30" font-family="Manrope, Inter, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="#073B63">MedX</text>
+  <text x="115" y="30" font-family="Manrope, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="#19B5D8">AI</text>
+  <text x="54" y="41" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.14em" fill="#536779">MEDVISION-RAG</text>
+</svg>

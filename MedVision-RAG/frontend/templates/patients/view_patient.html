@@ -1,0 +1,91 @@
+{% extends "patients/_app_shell_base.html" %}
+{% block title %}{{ patient.name }} — MedX AI{% endblock %}
+{% block breadcrumb %}
+  <a href="{{ url_for('patients.directory') }}">Patient Directory</a>
+  <span aria-hidden="true">/</span>
+  <strong>{{ patient.name }}</strong>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:var(--space-6); display:flex; flex-wrap:wrap; gap:var(--space-4); align-items:center; justify-content:space-between;">
+  <div>
+    <span class="badge badge--demo-light" style="margin-bottom:6px;">
+      {{ current_user.role | capitalize }} View — Read Only
+    </span>
+    <h1 style="font-size:clamp(1.5rem,2.4vw,2rem);">Patient Profile</h1>
+  </div>
+  <a href="{{ url_for('patients.directory') }}" class="btn btn--secondary btn--sm">
+    ← Back to Directory
+  </a>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6);">
+
+  {# Account information #}
+  <div class="panel-card">
+    <div class="panel-card__header">
+      <h2 class="panel-card__title">Account Information</h2>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:var(--space-4); margin-bottom:var(--space-6);">
+      <span class="avatar" style="width:56px; height:56px; font-size:var(--text-xl);">
+        {{ patient.name[:2].upper() }}
+      </span>
+      <div>
+        <div style="font-size:var(--text-xl); font-weight:700; color:var(--primary-900);">
+          {{ patient.name }}
+        </div>
+        <div style="color:var(--text-secondary); font-size:var(--text-sm);">
+          Patient ID #{{ patient.id }}
+        </div>
+      </div>
+    </div>
+
+    {% macro info_row(label, value, muted=false) %}
+    <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-light); font-size:var(--text-sm);">
+      <span style="color:var(--text-muted); font-weight:var(--weight-semibold);">{{ label }}</span>
+      <span style="color:{{ 'var(--text-muted)' if muted else 'var(--primary-900)' }};">{{ value }}</span>
+    </div>
+    {% endmacro %}
+
+    {{ info_row("Email", patient.email) }}
+    {{ info_row("Role", patient.role | capitalize) }}
+    {{ info_row("Registered", patient.created_at.strftime('%d %B %Y')) }}
+  </div>
+
+  {# Clinical profile #}
+  <div class="panel-card">
+    <div class="panel-card__header">
+      <h2 class="panel-card__title">Clinical Profile</h2>
+    </div>
+
+    {% if profile %}
+      {% macro p_row(label, value) %}
+      <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-light); font-size:var(--text-sm);">
+        <span style="color:var(--text-muted); font-weight:var(--weight-semibold);">{{ label }}</span>
+        <span style="color:var(--primary-900);">{{ value or '—' }}</span>
+      </div>
+      {% endmacro %}
+
+      {{ p_row("Date of Birth", profile.date_of_birth.strftime('%d %B %Y') if profile.date_of_birth else None) }}
+      {{ p_row("Age", (profile.age | string ~ " years") if profile.age else None) }}
+      {{ p_row("Gender", profile.gender) }}
+      {{ p_row("Blood Group", profile.blood_group) }}
+      {{ p_row("Phone", profile.phone) }}
+      {{ p_row("Emergency Contact", profile.emergency_contact_name) }}
+      {{ p_row("Emergency Phone", profile.emergency_contact_phone) }}
+      <div style="padding:10px 0; font-size:var(--text-sm);">
+        <span style="color:var(--text-muted); font-weight:var(--weight-semibold);">Address</span>
+        <p style="color:var(--primary-900); margin-top:4px;">{{ profile.address or '—' }}</p>
+      </div>
+    {% else %}
+      <div class="empty-state-box" style="border:none; padding:var(--space-6);">
+        <p class="empty-state-box__desc">
+          This patient has not completed their clinical profile yet.
+        </p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

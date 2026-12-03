@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — MedX AI</title>
+  <link rel="icon" href="/assets/logo/medx-logo-official.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/reset.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/results.css" />
+
+  {# Expose Flask routes and authenticated user data to JavaScript #}
+  <script>
+    window.MEDX_ROUTES = {
+      login:    "{{ url_for('auth.login') }}",
+      logout:   "{{ url_for('auth.logout') }}",
+      register: "{{ url_for('auth.register') }}",
+      dashboard:"{{ url_for('dashboard.dashboard') }}",
+      upload:   "/upload",
+      history:  "/history"
+    };
+    window.MEDX_USER = {
+      authenticated: true,
+      name: {{ ('"' ~ current_user.name ~ '"') | safe }},
+      role: {{ ('"' ~ current_user.role ~ '"') | safe }},
+      initials: {{ ('"' ~ (current_user.name[:2].upper()) ~ '"') | safe }}
+    };
+  </script>
+</head>
+
+<body>
+  {% include "main/_dashboard_body.html" %}
+
+  <script type="module">
+    import { initAppShell, initDashboardViews } from '/js/app-shell.js';
+    import { initCasesView } from '/js/cases.js';
+    import { initReportsCenter } from '/js/reports-center.js';
+    import { initComparison } from '/js/comparison.js';
+    import { initSettings } from '/js/settings.js';
+    import { ensureDemoSeeded } from '/js/storage-demo.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Seed demo data before initialising the shell
+      ensureDemoSeeded();
+      if (!initAppShell()) return;
+      initDashboardViews();
+      initCasesView();
+      initReportsCenter();
+      initComparison();
+      initSettings();
+    });
+  </script>
+</body>
+</html>

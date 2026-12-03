@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis History — MedX AI</title>
+  <link rel="icon" href="/assets/logo/medx-logo-official.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/reset.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/results.css" />
+
+  <script>
+    window.MEDX_ROUTES = {
+      login:    "{{ url_for('auth.login') }}",
+      logout:   "{{ url_for('auth.logout') }}",
+      dashboard:"{{ url_for('dashboard.dashboard') }}",
+      upload:   "/upload",
+      history:  "/history"
+    };
+    window.MEDX_USER = {
+      authenticated: true,
+      name: {{ ('"' ~ current_user.name ~ '"') | safe }},
+      role: {{ ('"' ~ current_user.role ~ '"') | safe }},
+      initials: {{ ('"' ~ (current_user.name[:2].upper()) ~ '"') | safe }}
+    };
+  </script>
+</head>
+<body>
+  {% include "main/_history_body.html" %}
+
+  <script type="module">
+    import { initAppShell } from '/js/app-shell.js';
+    import { getCases, deleteCase, pushNotification, showToast } from '/js/storage-demo.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!initAppShell()) return;
+
+      const grid = document.getElementById('historyCardsGrid');
+      const searchEl = document.getElementById('historySearch');
+      const dateEl = document.getElementById('historyDateFilter');
+      const statusEl = document.getElementById('historyStatusFilter');
+      const sortEl = document.getElementById('historySort');
+      const showMoreWrap = document.getElementById('historyShowMoreWrap');
+      const showMoreBtn = document.getElementById('historyShowMoreBtn');
+
+      let limit = 6;
+
+      const render = () => {
+        const q = (searchEl?.value || '').trim().toLowerCase();
+        const dateFilter = dateEl?.value || 'all';
+        const statusFilter = statusEl?.value || 'all';
+        const sortBy = sortEl?.value || 'newest';
+        const now = Date.now();
+
+        let items = getCases().filter((c) => {
+          const matchQ = !q || c.id.toLowerCase().includes(q) || (c.patientName || '').toLowerCase().includes(q) || (c.caseTitle || '').toLowerCase().includes(q);
+          const matchStatus = statusFilter === 'all' || c.status === statusFilter;
+          let matchDate = true;
+          const ageMs = now - new Date(c.createdAt).getTime();
+          if (dateFilter === 'today') matchDate = ageMs < 86400000;
+          if (dateFilter === '7d') matchDate = ageMs < 7 * 86400000;
+          if (dateFilter === '30d') matchDate = ageMs < 30 * 86400000;
+          return matchQ && matchStatus && matchDate;
+        });
+
+        items.sort((a, b) => {
+          if (sortBy === 'oldest') return new Date(a.createdAt) - new Date(b.createdAt);
+          if (sortBy === 'name') return (a.patientName || '').localeCompare(b.patientName || '');
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        });
+
+        if (items.length === 0) {
+          grid.innerHTML = `<div class="empty-state-box" style="grid-column:1/-1;"><span class="badge badge--demo-light">No Analysis History</span><h2 class="empty-state-box__title">No Matching Analyses Found</h2><p class="empty-state-box__desc">Run an analysis or adjust your filters.</p><a href="/upload" class="btn btn--primary btn--sm">Start New Analysis</a></div>`;
+          if (showMoreWrap) showMoreWrap.hidden = true;
+          return;
+        }
+
+        const visible = items.slice(0, limit);
+        if (showMoreWrap) showMoreWrap.hidden = items.length <= limit;
+
+        grid.innerHTML = visible.map((c) => {
+          const isCompleted = c.status === 'Completed';
+          const thumb = c.imageThumbDataUrl ? `<img src="${c.imageThumbDataUrl}" alt="Thumbnail for ${c.id}" />` : `<span style="font-size:0.65rem;color:var(--cyan-300);">NO IMG</span>`;
+          const resultsUrl = isCompleted ? `/upload?viewCase=${encodeURIComponent(c.id)}` : `/upload?caseId=${encodeURIComponent(c.id)}`;
+          return `<article class="case-card"><div><div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;"><div class="case-thumb">${thumb}</div><div style="flex:1;min-width:0;"><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;"><span style="font-size:0.7rem;font-weight:700;color:var(--primary-700);">${c.id}</span><span class="badge ${isCompleted ? 'badge--teal' : 'badge--demo-light'}">${c.status}</span></div><h2 style="font-size:var(--text-base);margin-bottom:2px;">${c.caseTitle}</h2><div style="font-size:var(--text-xs);color:var(--text-secondary);">${c.patientName} • ${new Date(c.createdAt).toLocaleDateString()}</div></div></div><p style="font-size:var(--text-xs);color:var(--text-secondary);">${c.summaryText||c.description||'Pending analysis'}</p></div><div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--border-light);"><a href="${resultsUrl}" class="btn btn--primary btn--sm">${isCompleted?'View Results':'Resume Upload'}</a><button type="button" class="btn btn--ghost btn--sm" style="color:var(--error);" data-del-history="${c.id}">Delete</button></div></article>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-del-history]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delHistory;
+            if (window.confirm(`Delete demo case ${id}?`)) {
+              deleteCase(id);
+              pushNotification(`Case deleted (${id})`, 'info');
+              showToast(`Deleted ${id}`, 'info');
+              render();
+            }
+          });
+        });
+      };
+
+      [searchEl, dateEl, statusEl, sortEl].forEach((el) => el?.addEventListener('input', render));
+      [dateEl, statusEl, sortEl].forEach((el) => el?.addEventListener('change', render));
+      showMoreBtn?.addEventListener('click', () => { limit += 6; render(); });
+      render();
+    });
+  </script>
+</body>
+</html>

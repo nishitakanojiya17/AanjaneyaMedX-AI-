@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Medical Analysis — MedX AI</title>
+  <link rel="icon" href="assets/logo/medx-logo-official.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/processing.css" />
+  <link rel="stylesheet" href="css/results.css" />
+  <link rel="stylesheet" href="css/explainability.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="appSidebar" aria-label="Application Sidebar">
+      <div>
+        <div class="app-sidebar__top">
+          <a href="index.html" aria-label="MedX AI Landing Page">
+            <img src="assets/logo/medx-logo-official.jpg" alt="MedX AI" class="app-sidebar__logo brand-logo-img" style="height:38px;" />
+          </a>
+          <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-expanded="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace Navigation">
+          <a href="dashboard.html" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="sidebar-nav__label">Dashboard</span>
+          </a>
+
+          <a href="upload.html" class="sidebar-nav__item is-active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="sidebar-nav__label">New Analysis</span>
+          </a>
+
+          <a href="dashboard.html#cases" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="sidebar-nav__label">Case Management</span>
+          </a>
+
+          <a href="history.html" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="sidebar-nav__label">Analysis History</span>
+          </a>
+
+          <a href="dashboard.html#reports" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="sidebar-nav__label">Report Center</span>
+          </a>
+
+          <a href="dashboard.html#compare" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+            <span class="sidebar-nav__label">Case Comparison</span>
+          </a>
+
+          <div class="sidebar-nav__divider" role="separator"></div>
+
+          <a href="dashboard.html#settings" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="sidebar-nav__label">Settings</span>
+          </a>
+
+          <a href="dashboard.html#help" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span class="sidebar-nav__label">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-profile dropdown-wrap">
+        <button type="button" class="sidebar-profile__btn" id="sidebarProfileBtn" aria-expanded="false" aria-haspopup="true">
+          <span class="avatar" aria-hidden="true">DU</span>
+          <div class="sidebar-profile__meta">
+            <div class="sidebar-profile__name">Demo User</div>
+            <div class="sidebar-profile__role">Demo Account</div>
+          </div>
+        </button>
+        <div class="dropdown-menu" id="sidebarProfileMenu" style="bottom: calc(100% + 8px); top: auto; left: 16px; right: 16px; width: auto;">
+          <a href="dashboard.html#settings" class="dropdown-menu__item">Settings</a>
+          <button type="button" class="dropdown-menu__item dropdown-menu__item--danger" data-logout-btn>Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-header__left">
+          <button type="button" class="app-mobile-menu-btn" id="appMobileMenuBtn" aria-label="Toggle navigation sidebar" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <strong>New Analysis</strong>
+          </nav>
+        </div>
+
+        <div class="app-header__actions">
+          <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">HI • हिंदी</button>
+          </div>
+          <div class="dropdown-wrap">
+            <button type="button" class="icon-btn" id="notificationsBtn" aria-label="Notifications" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <div class="dropdown-menu" id="notificationsMenu" style="width: 280px;"></div>
+          </div>
+          <a href="dashboard.html#help" class="icon-btn" aria-label="Help">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </a>
+          <div class="dropdown-wrap">
+            <button type="button" class="btn btn--secondary btn--sm" id="headerProfileBtn" aria-expanded="false">
+              <span data-profile-name>Demo User</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu" id="headerProfileMenu">
+              <div class="dropdown-menu__header">
+                <div style="font-size: var(--text-sm); font-weight: 700; color: var(--primary-900);">Demo User</div>
+                <div style="font-size: var(--text-xs); color: var(--text-muted);">Demo Account</div>
+              </div>
+              <a href="dashboard.html#settings" class="dropdown-menu__item">Settings</a>
+              <button type="button" class="dropdown-menu__item dropdown-menu__item--danger" data-logout-btn>Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="workspace-header">
+          <h1 class="workspace-header__title" data-i18n="newMedAnalysis">New Medical Analysis</h1>
+          <p class="workspace-header__sub" data-i18n="uploadSub">Upload your chest X-ray and medical report to prepare your analysis.</p>
+        </div>
+
+        <!-- 4-Step Indicator -->
+        <div class="stepper" aria-label="Analysis Workflow Steps">
+          <div class="stepper-item is-active" id="stepUpload">
+            <span class="stepper-item__num">01</span>
+            <div>
+              <div class="stepper-item__label">Upload Files</div>
+              <div class="stepper-item__status">In Progress</div>
+            </div>
+          </div>
+          <div class="stepper-item" id="stepReview">
+            <span class="stepper-item__num">02</span>
+            <div>
+              <div class="stepper-item__label">Review</div>
+              <div class="stepper-item__status" id="stepReviewStatus">Waiting for files</div>
+            </div>
+          </div>
+          <div class="stepper-item is-locked" id="stepAnalyze">
+            <span class="stepper-item__num">03</span>
+            <div>
+              <div class="stepper-item__label">Analyze</div>
+              <div class="stepper-item__status" id="stepAnalyzeStatus">Locked</div>
+            </div>
+          </div>
+          <div class="stepper-item is-locked" id="stepResults">
+            <span class="stepper-item__num">04</span>
+            <div>
+              <div class="stepper-item__label">Results</div>
+              <div class="stepper-item__status" id="stepResultsStatus">Locked</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="uploadWorkspaceView">
+
+        <!-- Phase 5: Demo Case Selection / Quick Profile -->
+        <div class="panel-card" style="margin-bottom: var(--space-6); padding: var(--space-5);">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--space-4);">
+            <div class="form-field" style="flex:1; min-width:220px;">
+              <label for="activeCaseSelect" class="form-label">Demo Patient / Case Profile</label>
+              <select id="activeCaseSelect" class="form-input"></select>
+            </div>
+            <div class="form-field" style="flex:1; min-width:200px;">
+              <label for="quickPatientName" class="form-label">Patient Display Name (For New Case)</label>
+              <input type="text" id="quickPatientName" class="form-input" placeholder="e.g., Demo Patient" />
+            </div>
+            <div class="form-field" style="flex:1; min-width:200px;">
+              <label for="quickCaseTitle" class="form-label">Case Title (Optional)</label>
+              <input type="text" id="quickCaseTitle" class="form-input" placeholder="e.g., Chest X-Ray Review" />
+            </div>
+          </div>
+          <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 8px;">
+            Demo case metadata is saved locally in your browser's <code>localStorage</code> so you can revisit it in History &amp; Report Center.
+          </p>
+        </div>
+
+        <!-- Two Upload Cards -->
+        <div class="upload-grid">
+          <!-- Card 1: Chest X-ray -->
+          <section class="upload-card" aria-label="Upload Chest X-ray">
+            <div class="upload-card__head">
+              <div>
+                <h2 class="upload-card__title">Upload Chest X-ray</h2>
+                <p class="upload-card__desc">Upload a chest X-ray image for AI-assisted visual analysis.</p>
+              </div>
+              <span class="badge badge--demo-light">Required</span>
+            </div>
+
+            <div class="upload-dropzone" id="xrayDropzone" tabindex="0" role="button" aria-label="Drop chest X-ray image here or click to browse">
+              <input type="file" id="xrayInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+              <div class="upload-dropzone__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="upload-dropzone__prompt">Drag &amp; drop your chest X-ray here</div>
+              <div class="upload-dropzone__formats">Accepted: JPG, JPEG, PNG • Max 10 MB</div>
+              <button type="button" class="btn btn--secondary btn--sm" id="xrayChooseBtn">Choose X-ray</button>
+            </div>
+
+            <div class="file-status-box" id="xrayStatusBox" aria-live="polite"></div>
+          </section>
+
+          <!-- Card 2: Medical Report -->
+          <section class="upload-card" aria-label="Upload Medical Report">
+            <div class="upload-card__head">
+              <div>
+                <h2 class="upload-card__title">Upload Medical Report</h2>
+                <p class="upload-card__desc">Optionally upload the medical report associated with your image.</p>
+              </div>
+              <span class="badge badge--teal">Optional</span>
+            </div>
+
+            <div class="upload-dropzone" id="reportDropzone" tabindex="0" role="button" aria-label="Drop medical report here or click to browse">
+              <input type="file" id="reportInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" hidden />
+              <div class="upload-dropzone__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </div>
+              <div class="upload-dropzone__prompt">Drag &amp; drop your medical report here</div>
+              <div class="upload-dropzone__formats">Accepted: PDF, JPG, JPEG, PNG • Max 10 MB</div>
+              <button type="button" class="btn btn--secondary btn--sm" id="reportChooseBtn">Choose Report</button>
+            </div>
+
+            <label class="checkbox-label" style="margin-top: 12px; font-size: var(--text-xs);">
+              <input type="checkbox" id="skipReportCheck" />
+              <span>Proceed without uploading a report file (optional)</span>
+            </label>
+
+            <div class="file-status-box" id="reportStatusBox" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <!-- Upload Summary & Analyze Button -->
+        <div class="upload-summary-bar">
+          <div>
+            <div style="font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 10px;">
+              Upload Summary (Local Browser Memory Only)
+            </div>
+            <div class="upload-checklist">
+              <span class="upload-check-item" id="checkXray">
+                <span id="checkXrayIcon">○</span>
+                <span>Chest X-ray uploaded</span>
+              </span>
+              <span class="upload-check-item" id="checkReport">
+                <span id="checkReportIcon">○</span>
+                <span>Medical report uploaded</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="analyze-cta-wrap">
+            <button type="button" class="btn btn--analyze" id="analyzeBtn" disabled>
+              <span>Analyze with MedX AI</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <span class="analyze-hint" id="analyzeHint">Upload both required files to start the analysis.</span>
+          </div>
+        </div>
+        </div><!-- /#uploadWorkspaceView -->
+
+        <!-- =================================================================
+             AI Processing Simulation Screen (Phase 3)
+             ================================================================= -->
+        <section id="processingView" hidden aria-label="AI Analysis Simulation">
+          <div class="processing-shell">
+            <div class="processing-header">
+              <div>
+                <span class="badge badge--demo">Demo Analysis — Simulated Workflow</span>
+                <h1>AI Analysis Simulation</h1>
+                <p>MedX AI is demonstrating how chest X-rays, reports, and medical knowledge are connected.</p>
+              </div>
+              <div class="processing-controls">
+                <button type="button" class="btn btn--dark-outline btn--sm" id="procViewFilesBtn">View Uploaded Files</button>
+                <button type="button" class="btn btn--dark-outline btn--sm" id="procCancelBtn">Cancel Analysis</button>
+              </div>
+            </div>
+
+            <div class="processing-grid">
+              <!-- Central Animated Scanner -->
+              <div class="processing-stage">
+                <div class="processing-xray-frame" id="procXrayFrame">
+                  <div class="xray-scan-line" aria-hidden="true"></div>
+                </div>
+                <div class="processing-nodes-ring" aria-label="Conceptual AI Nodes">
+                  <span class="proc-node-pill is-active" data-proc-node="vision"><span class="proc-node-pill__dot"></span>Computer Vision</span>
+                  <span class="proc-node-pill" data-proc-node="report"><span class="proc-node-pill__dot"></span>OCR &amp; Report</span>
+                  <span class="proc-node-pill" data-proc-node="rag"><span class="proc-node-pill__dot"></span>Medical Knowledge</span>
+                  <span class="proc-node-pill" data-proc-node="fusion"><span class="proc-node-pill__dot"></span>Multimodal AI</span>
+                </div>
+              </div>
+
+              <!-- Progress & 8-Step List -->
+              <div>
+                <div class="processing-progress-box">
+                  <div class="processing-progress-top">
+                    <strong id="procCurrentStepTitle" style="font-size: var(--text-base);">Validating Uploaded Files</strong>
+                    <span class="processing-progress-pct" id="procProgressPct">0%</span>
+                  </div>
+                  <div class="processing-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="processing-bar__fill" id="procProgressFill"></div>
+                  </div>
+                  <div class="processing-meta-row">
+                    <span id="procStepsCounter">0 of 8 Steps Completed</span>
+                    <span id="procEtaText">~9s remaining (simulated)</span>
+                  </div>
+                </div>
+
+                <div class="processing-steps-list" id="procStepsList"></div>
+              </div>
+            </div>
+
+            <!-- Completion Card -->
+            <div class="completion-card" id="procCompletionCard" hidden>
+              <div class="completion-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span class="badge badge--demo" style="margin-bottom: var(--space-3);">Demo Analysis Ready</span>
+              <h2>Analysis Simulation Complete</h2>
+              <p>Your demo analysis has been prepared. Explore the sample findings, visualizations and explanations below.</p>
+              <div class="completion-meta-grid" id="procCompletionMeta"></div>
+              <button type="button" class="btn btn--cyan btn--lg" id="procViewResultsBtn">
+                <span>View Results</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <!-- Error Recovery Card -->
+            <div class="proc-error-card" id="procErrorCard" hidden>
+              <h2>Analysis Could Not Be Completed</h2>
+              <p>The demonstration workflow encountered an error. No fabricated medical findings are shown.</p>
+              <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3);">
+                <button type="button" class="btn btn--cyan" id="procRetryBtn">Retry</button>
+                <button type="button" class="btn btn--dark-outline" id="procReturnUploadsBtn">Return to Uploads</button>
+                <button type="button" class="btn btn--dark-outline" id="procResetDemoBtn">Reset Demo</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             Results Dashboard (Phase 3)
+             ================================================================= -->
+        <section id="resultsView" hidden aria-label="Simulated Analysis Results">
+          <!-- Persistent Medical Safety Disclaimer -->
+          <div class="results-disclaimer" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>DEMO ANALYSIS — SIMULATED AI OUTPUT:</strong> MedX AI is a frontend research prototype. This demonstration uses simulated AI outputs and does not analyze medical information using a real AI model. It does not provide a diagnosis, treatment recommendation or prediction of future disease. Always consult a qualified healthcare professional regarding medical concerns.
+            </div>
+          </div>
+
+          <!-- Results Header -->
+          <div class="results-header">
+            <div>
+              <h1 class="results-header__title">Analysis Results</h1>
+              <p class="results-header__sub">Explore the simulated findings from your uploaded medical image and report.</p>
+              <div class="results-meta-pills">
+                <span class="badge badge--demo-light">Demo Analysis</span>
+                <span>Session: <strong id="resSessionId">—</strong></span>
+                <span>•</span>
+                <span id="resDate">—</span>
+                <span>•</span>
+                <span id="resFilesCount">2 Files</span>
+              </div>
+            </div>
+
+            <div class="results-header__actions">
+              <a href="dashboard.html" class="btn btn--secondary btn--sm">Back to Dashboard</a>
+              <button type="button" class="btn btn--cyan btn--sm" id="saveDemoReportBtn">Save Demo Report</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="downloadDemoReportBtn">Export HTML</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="printDemoReportBtn">Print</button>
+              <button type="button" class="btn btn--primary btn--sm" id="startNewAnalysisBtn">Start New Analysis</button>
+            </div>
+          </div>
+
+          <!-- Patient Mode / Technical Mode Segmented Control -->
+          <div class="mode-bar">
+            <div class="segmented-control" role="group" aria-label="Viewing Mode">
+              <button type="button" class="segmented-control__btn is-active" data-result-mode="patient" aria-pressed="true">Patient Mode</button>
+              <button type="button" class="segmented-control__btn" data-result-mode="technical" aria-pressed="false">Technical Mode</button>
+            </div>
+            <span class="badge badge--demo-light" id="modeStatusLabel">Patient Mode: Plain-language explanations</span>
+          </div>
+
+          <!-- Result Navigation Tabs -->
+          <div class="results-tabs" role="tablist" aria-label="Results Sections">
+            <button type="button" class="results-tab-btn is-active" data-res-tab="overview" role="tab" aria-selected="true" data-i18n="tabOverview">Overview</button>
+            <button type="button" class="results-tab-btn" data-res-tab="image" role="tab" aria-selected="false" data-i18n="tabImage">Image Analysis</button>
+            <button type="button" class="results-tab-btn" data-res-tab="report" role="tab" aria-selected="false" data-i18n="tabReport">Report Analysis</button>
+            <button type="button" class="results-tab-btn" data-res-tab="evidence" role="tab" aria-selected="false" data-i18n="tabEvidence">Evidence</button>
+            <button type="button" class="results-tab-btn" data-res-tab="explainability" role="tab" aria-selected="false" data-i18n="tabExplainability">Explainability Center</button>
+            <button type="button" class="results-tab-btn" data-res-tab="explanation" role="tab" aria-selected="false" data-i18n="tabExplanation">Explanation</button>
+            <button type="button" class="results-tab-btn" data-res-tab="precautions" role="tab" aria-selected="false" data-i18n="tabPrecautions">Precautions</button>
+            <button type="button" class="results-tab-btn" data-res-tab="ask" role="tab" aria-selected="false" data-i18n="tabAsk">Ask AI</button>
+          </div>
+
+          <!-- Tab 1: Overview & Findings -->
+          <div data-res-panel="overview">
+            <div class="results-overview-grid">
+              <div class="panel-card">
+                <div class="panel-card__header">
+                  <h2 class="panel-card__title">Summary of Demo Findings</h2>
+                  <span class="badge badge--demo-light">Simulated Data</span>
+                </div>
+                <p id="sumOverall" style="font-size: var(--text-sm); color: var(--text-secondary);"></p>
+                <div class="summary-points">
+                  <div class="summary-point-card">
+                    <div class="summary-point-card__label">Image Summary</div>
+                    <p id="sumImage"></p>
+                  </div>
+                  <div class="summary-point-card">
+                    <div class="summary-point-card__label">Report Summary</div>
+                    <p id="sumReport"></p>
+                  </div>
+                  <div class="summary-point-card" style="grid-column: 1 / -1;">
+                    <div class="summary-point-card__label">Evidence Grounding</div>
+                    <p id="sumEvidence"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-card__header">
+                  <h2 class="panel-card__title">Demo Confidence</h2>
+                  <span class="badge badge--demo-light">Sample Only</span>
+                </div>
+                <div class="confidence-rings" id="confidenceRings"></div>
+                <div class="confidence-list" id="confidenceList"></div>
+                <div class="conf-note">
+                  Confidence values shown here are sample interface data. They are not probabilities of disease, diagnostic accuracy or validated clinical measurements.
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3);">
+              <h2 style="font-size: var(--text-xl);">AI-Assisted Findings (Simulated)</h2>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="filter-pills" role="group" aria-label="Filter findings by evidence type">
+                <button type="button" class="filter-pill is-active" data-finding-filter="all">All</button>
+                <button type="button" class="filter-pill" data-finding-filter="image">Image</button>
+                <button type="button" class="filter-pill" data-finding-filter="report">Report</button>
+                <button type="button" class="filter-pill" data-finding-filter="knowledge">Knowledge</button>
+              </div>
+              <input type="search" class="search-input" id="findingSearchInput" placeholder="Search demo findings or terms..." aria-label="Search findings" />
+            </div>
+
+            <div class="findings-list" id="findingsList"></div>
+
+            <!-- Technical Mode Specifications Panel -->
+            <div class="panel-card" id="technicalSpecsPanel" hidden style="margin-top: var(--space-6);">
+              <div class="panel-card__header">
+                <div>
+                  <h2 class="panel-card__title">Technical Model &amp; Pipeline View (Demo)</h2>
+                  <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 2px;">Simulated architecture breakdown — not a certified clinical measurement.</p>
+                </div>
+                <span class="badge badge--demo-light">Technical Mode</span>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="badge badge--teal">Vision: CNN / DenseNet / ViT</span>
+                <span class="badge badge--teal">Explainability: Grad-CAM</span>
+                <span class="badge badge--teal">OCR: Tesseract / PaddleOCR</span>
+                <span class="badge badge--teal">NLP: Transformers / spaCy</span>
+                <span class="badge badge--teal">RAG: FAISS / Qdrant</span>
+              </div>
+
+              <div class="tech-table-wrap">
+                <table class="tech-table">
+                  <thead>
+                    <tr>
+                      <th>Sample Finding</th>
+                      <th>Demo Confidence</th>
+                      <th>Simulated Model Output</th>
+                      <th>Evidence Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Cardiothoracic Silhouette Observation</td>
+                      <td>82% (Demo)</td>
+                      <td>Region A Spatial Saliency</td>
+                      <td>Image Evidence (Simulated)</td>
+                    </tr>
+                    <tr>
+                      <td>Perihilar Interstitial Prominence</td>
+                      <td>94% (Demo)</td>
+                      <td>NER Phrase Extraction</td>
+                      <td>Report Evidence (Simulated)</td>
+                    </tr>
+                    <tr>
+                      <td>Clear Lung Fields Context</td>
+                      <td>88% (Demo)</td>
+                      <td>RAG Semantic Match</td>
+                      <td>Educational Placeholder</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Image Analysis & Grad-CAM Viewer -->
+          <div data-res-panel="image" hidden>
+            <div class="viewer-layout">
+              <div class="viewer-card">
+                <div class="viewer-toolbar">
+                  <div class="viewer-btn-group" role="group" aria-label="Image Visualization Mode">
+                    <button type="button" class="viewer-btn" data-viewer-mode="original">Original Image</button>
+                    <button type="button" class="viewer-btn" data-viewer-mode="heatmap">AI Visualization</button>
+                    <button type="button" class="viewer-btn is-active" data-viewer-mode="overlay">Overlay</button>
+                  </div>
+                  <div class="viewer-btn-group">
+                    <button type="button" class="viewer-btn" id="viewerZoomOut" aria-label="Zoom out">-</button>
+                    <span class="viewer-btn" id="viewerZoomLabel" style="pointer-events:none;">100%</span>
+                    <button type="button" class="viewer-btn" id="viewerZoomIn" aria-label="Zoom in">+</button>
+                    <button type="button" class="viewer-btn" id="viewerZoomReset">Reset</button>
+                    <button type="button" class="viewer-btn" id="viewerFullscreenBtn">Fullscreen</button>
+                  </div>
+                </div>
+
+                <div class="viewer-viewport" id="viewerViewport">
+                  <div class="viewer-canvas-wrap" id="viewerCanvasWrap">
+                    <div class="viewer-gradcam-overlay" id="viewerGradcamOverlay"></div>
+                    <div class="viewer-region-marker viewer-region-marker--a" data-region-marker="region-a"></div>
+                    <div class="viewer-region-marker viewer-region-marker--b" data-region-marker="region-b"></div>
+                  </div>
+                </div>
+
+                <div class="viewer-controls-bar">
+                  <div class="opacity-slider-wrap">
+                    <label for="viewerOpacitySlider">Original &harr; Overlay</label>
+                    <input type="range" id="viewerOpacitySlider" min="0" max="100" value="72" />
+                    <span id="viewerOpacityValue">72%</span>
+                  </div>
+                  <span class="badge badge--demo">Simulated Grad-CAM</span>
+                </div>
+
+                <div class="gradcam-legend">
+                  <div class="gradcam-legend__bar" aria-hidden="true"></div>
+                  <div class="gradcam-legend__labels">
+                    <span>Lower Attention</span>
+                    <span>Moderate Attention</span>
+                    <span>Higher Attention</span>
+                  </div>
+                  <p style="font-size: 0.7rem; color: var(--text-on-dark-muted); margin-top: 8px;">
+                    Grad-CAM visualizes image regions that contributed to a simulated model view. It does not confirm that a medical condition is present.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div class="panel-card" style="margin-bottom: var(--space-5);">
+                  <h2 class="panel-card__title" style="margin-bottom: 6px;">Image Evidence (Illustrative)</h2>
+                  <p style="font-size: var(--text-xs); color: var(--text-secondary);">
+                    This demo visualization illustrates how model attention regions may be reviewed alongside your uploaded chest X-ray.
+                  </p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-4);" id="imageEvidenceList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Report Analysis -->
+          <div data-res-panel="report" hidden>
+            <div class="results-overview-grid">
+              <div class="panel-card">
+                <div class="panel-card__header">
+                  <div>
+                    <h2 class="panel-card__title">Medical Report Evidence</h2>
+                    <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px;">
+                      Source Document: <strong id="repSourceFile">Uploaded_Report.pdf</strong>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn--secondary btn--sm" id="copyReportTextBtn">Copy Sample Text</button>
+                </div>
+                <div style="margin-bottom: var(--space-3);">
+                  <span class="badge badge--demo-light">[SIMULATED] Extracted Text Demo</span>
+                </div>
+                <pre class="report-preview-box" id="repSampleText"></pre>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-card__header">
+                  <h2 class="panel-card__title">Highlighted Sample Statements</h2>
+                  <span class="badge badge--teal">Illustrative Mapping</span>
+                </div>
+                <div id="repHighlights"></div>
+                <p style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-4);">
+                  Note: Client-side prototype does not execute live PDF OCR; statements above are illustrative examples.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Evidence Explorer & Medical Sources -->
+          <div data-res-panel="evidence" hidden>
+            <div class="panel-card" style="margin-bottom: var(--space-6);">
+              <div class="panel-card__header">
+                <h2 class="panel-card__title">Explore Supporting Evidence</h2>
+                <span class="badge badge--demo-light">Simulated Relationship</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-4); background: var(--surface-soft); border-radius: var(--radius-lg);">
+                <button type="button" class="evidence-node-btn is-active" data-diagram-filter="all">Sample Finding</button>
+                <span aria-hidden="true">&rarr;</span>
+                <button type="button" class="evidence-node-btn" data-diagram-filter="image">Image Evidence</button>
+                <span aria-hidden="true">+</span>
+                <button type="button" class="evidence-node-btn" data-diagram-filter="report">Report Evidence</button>
+                <span aria-hidden="true">+</span>
+                <button type="button" class="evidence-node-btn" data-diagram-filter="knowledge">Medical Knowledge</button>
+              </div>
+            </div>
+
+            <div class="filter-pills" style="margin-bottom: var(--space-4);" role="group" aria-label="Filter evidence">
+              <button type="button" class="filter-pill is-active" data-evidence-filter="all">All Evidence</button>
+              <button type="button" class="filter-pill" data-evidence-filter="image">Image Evidence</button>
+              <button type="button" class="filter-pill" data-evidence-filter="report">Report Evidence</button>
+              <button type="button" class="filter-pill" data-evidence-filter="knowledge">Medical Knowledge</button>
+            </div>
+
+            <div class="evidence-cards-grid" id="evidenceCardsGrid"></div>
+
+            <h2 style="font-size: var(--text-xl); margin-top: var(--space-10); margin-bottom: var(--space-4);">Educational Medical Sources</h2>
+            <div class="upload-grid" id="medicalSourcesGrid"></div>
+          </div>
+
+          <!-- Tab 5: Explanations & Terminology Explorer -->
+          <div data-res-panel="explanation" hidden>
+            <div class="upload-grid">
+              <div class="panel-card">
+                <h3 style="font-size: var(--text-base); margin-bottom: 6px;">What This Means</h3>
+                <p id="expWhatItMeans" style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-5);"></p>
+                <h3 style="font-size: var(--text-base); margin-bottom: 6px;">Why It Matters</h3>
+                <p id="expWhyItMatters" style="font-size: var(--text-sm); color: var(--text-secondary);"></p>
+              </div>
+              <div class="panel-card">
+                <h3 style="font-size: var(--text-base); margin-bottom: 6px;">What You Should Know</h3>
+                <p id="expWhatToKnow" style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-5);"></p>
+                <h3 style="font-size: var(--text-base); margin-bottom: 6px;">What to Discuss With Your Doctor</h3>
+                <ul id="expDoctorList" style="font-size: var(--text-sm); color: var(--text-secondary); list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;"></ul>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h2 class="panel-card__title" style="margin-bottom: 4px;">Medical Terminology Explorer</h2>
+              <p style="font-size: var(--text-xs); color: var(--text-secondary);">Click any term below for a plain-language and technical educational definition.</p>
+              <div class="glossary-chips" id="glossaryChips"></div>
+            </div>
+          </div>
+
+          <!-- Tab 6: Precautions & Risk Awareness -->
+          <div data-res-panel="precautions" hidden>
+            <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-4);">General Precautions</h2>
+            <div class="upload-grid" id="precautionsGrid"></div>
+
+            <h2 style="font-size: var(--text-xl); margin-top: var(--space-6); margin-bottom: var(--space-4);">Health Information &amp; Risk Awareness</h2>
+            <div class="upload-grid" id="riskAwarenessGrid"></div>
+          </div>
+
+          <!-- Tab 7: Ask MedX AI (Rule-Based Demo Chat) -->
+          <div data-res-panel="ask" hidden>
+            <div class="chat-panel">
+              <div class="chat-panel__header">
+                <div>
+                  <h2 style="color: var(--text-white); font-size: var(--text-lg);">Ask Questions About Your Results</h2>
+                  <div style="font-size: 0.72rem; color: var(--cyan-300);">DEMO CHAT — NOT CONNECTED TO AN AI MODEL</div>
+                </div>
+                <button type="button" class="btn btn--dark-outline btn--sm" id="chatClearBtn">Clear Chat</button>
+              </div>
+
+              <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+              <div class="chat-suggestions" aria-label="Suggested Questions">
+                <button type="button" class="chat-suggestion-btn" data-chat-suggest>What does this finding mean?</button>
+                <button type="button" class="chat-suggestion-btn" data-chat-suggest>Explain this in simple English.</button>
+                <button type="button" class="chat-suggestion-btn" data-chat-suggest>What is Grad-CAM?</button>
+                <button type="button" class="chat-suggestion-btn" data-chat-suggest>What does the confidence score mean?</button>
+                <button type="button" class="chat-suggestion-btn" data-chat-suggest>What should I discuss with my doctor?</button>
+                <button type="button" class="chat-suggestion-btn" data-chat-suggest>How is image evidence different from report evidence?</button>
+              </div>
+
+              <div class="chat-input-bar">
+                <input type="text" id="chatInput" placeholder="Ask an educational question about the demo results..." aria-label="Ask a question" />
+                <button type="button" class="btn btn--primary btn--sm" id="chatSendBtn">Send</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               Tab 8: Phase 4 Advanced Explainability Center
+               =============================================================== -->
+          <div data-res-panel="explainability" hidden>
+            <div class="panel-card" style="margin-bottom: var(--space-6);">
+              <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-4);">
+                <div>
+                  <span class="badge badge--demo-light" style="margin-bottom: 8px;">Phase 4 • Simulated Explainability</span>
+                  <h2 style="font-size: var(--text-2xl); margin-bottom: 4px;">Explainability Center</h2>
+                  <p style="font-size: var(--text-sm); color: var(--text-secondary);">
+                    Explore how AI visualizations, evidence and information sources can be connected to explain a simulated finding.
+                  </p>
+                </div>
+                <button type="button" class="btn btn--primary btn--sm" id="exportEvidenceSummaryBtn">Export Evidence Summary</button>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-4);" aria-label="Explainability Glossary Tooltips">
+                <button type="button" class="tooltip-trigger" data-tooltip="Grad-CAM">? Grad-CAM</button>
+                <button type="button" class="tooltip-trigger" data-tooltip="Heatmap">? Heatmap</button>
+                <button type="button" class="tooltip-trigger" data-tooltip="Evidence Grounding">? Evidence Grounding</button>
+                <button type="button" class="tooltip-trigger" data-tooltip="Multimodal Fusion">? Multimodal Fusion</button>
+                <button type="button" class="tooltip-trigger" data-tooltip="Source Traceability">? Source Traceability</button>
+              </div>
+
+              <div class="results-disclaimer" style="margin-top: var(--space-4); margin-bottom: 0;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div>Explainability visualizations, evidence relationships, heatmaps and knowledge graphs in this demonstration are illustrative and are not generated by a real medical AI model. They should not be interpreted as identifying disease, diagnosing a condition or validating medical evidence.</div>
+              </div>
+            </div>
+
+            <!-- Sub-Navigation -->
+            <div class="explain-subnav" role="tablist" aria-label="Explainability Center Sections">
+              <button type="button" class="explain-subnav__btn is-active" data-explain-tab="adv-image" role="tab" aria-selected="true">Image Explainability</button>
+              <button type="button" class="explain-subnav__btn" data-explain-tab="adv-mapping" role="tab" aria-selected="false">Evidence Mapping</button>
+              <button type="button" class="explain-subnav__btn" data-explain-tab="adv-kg" role="tab" aria-selected="false">Knowledge Graph</button>
+              <button type="button" class="explain-subnav__btn" data-explain-tab="adv-fusion" role="tab" aria-selected="false">Multimodal Fusion</button>
+              <button type="button" class="explain-subnav__btn" data-explain-tab="adv-transparency" role="tab" aria-selected="false">Model Transparency</button>
+              <button type="button" class="explain-subnav__btn" data-explain-tab="adv-sources" role="tab" aria-selected="false">Sources</button>
+            </div>
+
+            <!-- Sub-panel 1: Advanced Grad-CAM & Region Explorer -->
+            <div data-explain-panel="adv-image">
+              <div class="adv-viewer-grid">
+                <div class="viewer-card">
+                  <div class="viewer-toolbar">
+                    <div class="viewer-btn-group" role="group" aria-label="Advanced Viewer Mode">
+                      <button type="button" class="viewer-btn" data-adv-mode="original">Original Image</button>
+                      <button type="button" class="viewer-btn" data-adv-mode="heatmap">Heatmap</button>
+                      <button type="button" class="viewer-btn is-active" data-adv-mode="overlay">Overlay</button>
+                      <button type="button" class="viewer-btn" data-adv-mode="split">Split View</button>
+                    </div>
+                    <div class="viewer-btn-group">
+                      <button type="button" class="viewer-btn" id="advZoomOut" aria-label="Zoom out">-</button>
+                      <span class="viewer-btn" id="advZoomLabel" style="pointer-events:none;">100%</span>
+                      <button type="button" class="viewer-btn" id="advZoomIn" aria-label="Zoom in">+</button>
+                      <button type="button" class="viewer-btn" id="advZoomReset">Reset</button>
+                      <button type="button" class="viewer-btn" id="advFullscreenBtn">Fullscreen</button>
+                    </div>
+                  </div>
+
+                  <div class="adv-viewport" id="advViewport">
+                    <div class="adv-stage" id="advStage">
+                      <div class="adv-base-layer" id="advBaseLayer"></div>
+                      <div class="adv-overlay-layer" id="advOverlayLayer">
+                        <div class="adv-heatmap-bg" id="advHeatmapBg" data-scheme="classic"></div>
+                      </div>
+                    </div>
+                    <div class="split-divider" id="advSplitDivider" aria-label="Drag to compare original and overlay">
+                      <div class="split-divider__handle">&harr;</div>
+                    </div>
+                  </div>
+
+                  <div class="heatmap-controls">
+                    <div class="control-group">
+                      <label for="advOpacitySlider"><span>Overlay Opacity</span><strong id="advOpacityVal">72%</strong></label>
+                      <input type="range" id="advOpacitySlider" min="0" max="100" value="72" />
+                    </div>
+                    <div class="control-group">
+                      <label for="advIntensitySlider"><span>Heatmap Intensity</span><strong id="advIntensityVal">85%</strong></label>
+                      <input type="range" id="advIntensitySlider" min="20" max="100" value="85" />
+                    </div>
+                    <div class="control-group">
+                      <label for="advBrightnessSlider"><span>Image Brightness</span><strong id="advBrightnessVal">100%</strong></label>
+                      <input type="range" id="advBrightnessSlider" min="50" max="150" value="100" />
+                    </div>
+                    <div class="control-group">
+                      <label for="advContrastSlider"><span>Contrast</span><strong id="advContrastVal">100%</strong></label>
+                      <input type="range" id="advContrastSlider" min="50" max="150" value="100" />
+                    </div>
+                    <div class="control-group">
+                      <label for="advSchemeSelect"><span>Color Scheme</span></label>
+                      <select id="advSchemeSelect">
+                        <option value="classic">Classic Heatmap</option>
+                        <option value="cyan">Cyan</option>
+                        <option value="blue">Blue</option>
+                        <option value="mono">Monochrome</option>
+                      </select>
+                    </div>
+                    <div class="control-group" style="justify-content: flex-end;">
+                      <button type="button" class="btn btn--dark-outline btn--sm" id="advResetControlsBtn">Reset Controls</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Region Explorer Panel -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+                  <div class="panel-card">
+                    <h3 class="panel-card__title" style="margin-bottom: 8px;">Region Explorer (Demo)</h3>
+                    <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-3);">
+                      Click a region on the X-ray or below to inspect illustrative attention details.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 8px;" id="advRegionList"></div>
+                  </div>
+
+                  <div class="panel-card">
+                    <span class="badge badge--demo-light" id="regionDetailType" style="margin-bottom: 6px;">Illustrative Attention Region</span>
+                    <h3 id="regionDetailTitle" style="font-size: var(--text-base); margin-bottom: 6px;">Region A</h3>
+                    <p id="regionDetailDesc" style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 10px;"></p>
+                    <div style="font-size: var(--text-xs); font-weight: 700; color: var(--primary-800); margin-bottom: 4px;">Associated Evidence (Demo)</div>
+                    <ul id="regionDetailEvidence" style="font-size: var(--text-xs); color: var(--text-secondary); list-style: disc; padding-left: 18px; margin-bottom: 10px;"></ul>
+                    <div style="font-size: 0.7rem; color: var(--warning); font-weight: 600;" id="regionDetailLimitations"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-panel 2: Finding Evidence Map & Traceability -->
+            <div data-explain-panel="adv-mapping" hidden>
+              <div class="evidence-map-canvas">
+                <div class="panel-card">
+                  <h3 class="panel-card__title" style="margin-bottom: 10px;">Finding Evidence Map</h3>
+                  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: var(--space-5);" id="evMapFindings"></div>
+                  <h4 style="font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px;">Connected Evidence Nodes</h4>
+                  <div style="display: flex; flex-direction: column; gap: 8px;" id="evMapConnected"></div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: var(--space-5);">
+                  <div class="panel-card">
+                    <span class="badge badge--demo-light" id="evMapDetailCategory" style="margin-bottom: 8px;">Evidence Node</span>
+                    <h3 id="evMapDetailTitle" style="font-size: var(--text-lg); margin-bottom: 6px;">Select a node</h3>
+                    <p id="evMapDetailDesc" style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: 10px;"></p>
+                    <div id="evMapDetailSource" style="font-size: var(--text-xs); color: var(--text-muted);"></div>
+                  </div>
+
+                  <div class="panel-card">
+                    <h3 class="panel-card__title" style="margin-bottom: 8px;">Trace the Explanation</h3>
+                    <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-3);">
+                      Click any demo identifier below to inspect its role in the conceptual evidence chain.
+                    </p>
+                    <div id="evTraceChains"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-panel 3: Interactive Medical Knowledge Graph -->
+            <div data-explain-panel="adv-kg" hidden>
+              <div class="kg-toolbar">
+                <div class="filter-pills" role="group" aria-label="Filter Knowledge Graph Nodes">
+                  <button type="button" class="filter-pill is-active" data-kg-filter="all">All Nodes</button>
+                  <button type="button" class="filter-pill" data-kg-filter="image">Image</button>
+                  <button type="button" class="filter-pill" data-kg-filter="report">Report</button>
+                  <button type="button" class="filter-pill" data-kg-filter="finding">Finding</button>
+                  <button type="button" class="filter-pill" data-kg-filter="knowledge">Knowledge</button>
+                  <button type="button" class="filter-pill" data-kg-filter="explanation">Explanation</button>
+                  <button type="button" class="filter-pill" data-kg-filter="source">Source</button>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <input type="search" class="search-input" id="kgSearchInput" placeholder="Search graph nodes..." aria-label="Search knowledge graph nodes" />
+                  <button type="button" class="btn btn--secondary btn--sm" id="kgZoomOut">-</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="kgZoomIn">+</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="kgResetBtn">Reset Graph</button>
+                </div>
+              </div>
+
+              <div class="kg-layout">
+                <div>
+                  <div class="kg-stage" id="kgStage" role="region" aria-label="Interactive Medical Knowledge Graph">
+                    <div class="kg-transform-layer" id="kgTransformLayer">
+                      <svg class="kg-edges-svg" id="kgEdgesSvg" aria-hidden="true"></svg>
+                    </div>
+                  </div>
+                  <div class="kg-legend">
+                    <span class="kg-legend-item"><span class="kg-legend-swatch" style="background:#0B628F;"></span>Image</span>
+                    <span class="kg-legend-item"><span class="kg-legend-swatch" style="background:#159A9C;"></span>Report</span>
+                    <span class="kg-legend-item"><span class="kg-legend-swatch" style="background:#073B63;"></span>Finding</span>
+                    <span class="kg-legend-item"><span class="kg-legend-swatch" style="background:#6366F1;"></span>Knowledge</span>
+                    <span class="kg-legend-item"><span class="kg-legend-swatch" style="background:#19B5D8;"></span>Explanation</span>
+                    <span class="kg-legend-item"><span class="kg-legend-swatch" style="background:#64748B;"></span>Source</span>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+                  <div class="panel-card">
+                    <span class="badge badge--demo-light" id="kgInspectorType" style="margin-bottom: 6px;">Node Inspector</span>
+                    <h3 id="kgInspectorTitle" style="font-size: var(--text-lg); margin-bottom: 6px;">Demo Finding</h3>
+                    <p id="kgInspectorDesc" style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 12px;"></p>
+                    <div style="font-size: var(--text-xs); font-weight: 700; color: var(--primary-800); margin-bottom: 4px;">Connected Relationships</div>
+                    <ul id="kgInspectorRels" style="font-size: var(--text-xs); color: var(--text-secondary); list-style: disc; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;"></ul>
+                  </div>
+
+                  <details class="panel-card" style="padding: var(--space-4);">
+                    <summary style="font-size: var(--text-xs); font-weight: 700; cursor: pointer;">Accessible Textual Graph Summary</summary>
+                    <ul id="kgTextAlternative" style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 8px; list-style: disc; padding-left: 18px;"></ul>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-panel 4: Multimodal Evidence Fusion -->
+            <div data-explain-panel="adv-fusion" hidden>
+              <div class="panel-card" style="margin-bottom: var(--space-6);">
+                <div class="panel-card__header">
+                  <h3 class="panel-card__title">Multimodal Evidence Fusion (Conceptual)</h3>
+                  <span class="badge badge--demo-light">Interactive Nodes</span>
+                </div>
+
+                <div class="fusion-flow">
+                  <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button type="button" class="map-node-btn" data-fusion-node="image"><strong>IMAGE:</strong> Chest X-ray</button>
+                    <button type="button" class="map-node-btn" data-fusion-node="report"><strong>REPORT:</strong> Uploaded Document</button>
+                    <button type="button" class="map-node-btn" data-fusion-node="knowledge"><strong>KNOWLEDGE:</strong> Medical RAG</button>
+                  </div>
+                  <span style="font-size: 1.25rem; color: var(--cyan-500); font-weight: 700; text-align: center;" aria-hidden="true">&rarr;</span>
+                  <button type="button" class="map-node-btn is-active" data-fusion-node="fusion" style="text-align: center; padding: var(--space-5);">
+                    <strong>Multimodal Evidence Fusion</strong>
+                    <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 4px;">Cross-modal alignment</div>
+                  </button>
+                  <span style="font-size: 1.25rem; color: var(--teal-500); font-weight: 700; text-align: center;" aria-hidden="true">&rarr;</span>
+                  <button type="button" class="map-node-btn" data-fusion-node="explanation" style="text-align: center; padding: var(--space-5);">
+                    <strong>AI EXPLANATION</strong>
+                    <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 4px;">Demo Output</div>
+                  </button>
+                </div>
+
+                <div style="padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-soft); border: 1px solid var(--border-light);">
+                  <strong id="fusionDetailTitle" style="font-size: var(--text-sm); color: var(--primary-900);"></strong>
+                  <p id="fusionDetailDesc" style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 4px;"></p>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-card__header">
+                  <h3 class="panel-card__title">Evidence Contribution Visualization</h3>
+                  <span class="badge badge--demo-light">Illustrative Demo Values</span>
+                </div>
+                <div class="stacked-bar" id="fusionStackedBar" role="img" aria-label="Illustrative proportional contribution bar"></div>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);" id="fusionLegend"></div>
+                <div class="conf-note" style="margin-top: var(--space-4);">
+                  These proportions are simulated visual values and do not represent actual AI attribution or medical confidence.
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-panel 5: Model Transparency & Scorecard -->
+            <div data-explain-panel="adv-transparency" hidden>
+              <div class="upload-grid" id="transparencyComponents" style="margin-bottom: var(--space-6);"></div>
+
+              <div class="results-overview-grid">
+                <div class="panel-card">
+                  <h3 class="panel-card__title" style="margin-bottom: 10px;">Demo Model Information</h3>
+                  <div class="tech-table-wrap">
+                    <table class="tech-table">
+                      <tbody>
+                        <tr><th>Image Model</th><td>Simulated Vision Pipeline</td></tr>
+                        <tr><th>OCR</th><td>Simulated Document Extraction</td></tr>
+                        <tr><th>NLP</th><td>Simulated Medical Text Processing</td></tr>
+                        <tr><th>Retrieval</th><td>Simulated Medical Knowledge Retrieval</td></tr>
+                        <tr><th>Fusion</th><td>Illustrative Multimodal Fusion</td></tr>
+                        <tr><th>Explainability</th><td>Simulated Grad-CAM</td></tr>
+                        <tr><th>Status</th><td>Frontend Demonstration (No Live AI)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="panel-card">
+                  <h3 class="panel-card__title" style="margin-bottom: 10px;">Explainability Scorecard</h3>
+                  <div class="tech-table-wrap">
+                    <table class="tech-table">
+                      <thead><tr><th>Capability</th><th>Prototype Status</th></tr></thead>
+                      <tbody id="transparencyScorecard"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-panel 6: Source Explorer & Mapping -->
+            <div data-explain-panel="adv-sources" hidden>
+              <div class="panel-card" style="margin-bottom: var(--space-6);">
+                <div class="panel-card__header">
+                  <h3 class="panel-card__title">Source-to-Finding Mapping (Illustrative)</h3>
+                  <span class="badge badge--demo-light">Not a Validated Clinical Citation</span>
+                </div>
+                <div class="trace-chain" style="margin-bottom: var(--space-3);">
+                  <span class="badge badge--teal" id="srcMapTitle">Source</span>
+                  <span aria-hidden="true">&rarr;</span>
+                  <span class="badge badge--demo-light" id="srcMapConcept">Knowledge Concept</span>
+                  <span aria-hidden="true">&rarr;</span>
+                  <span class="badge badge--demo-light" id="srcMapFinding">Demo Finding</span>
+                  <span aria-hidden="true">&rarr;</span>
+                  <span class="badge badge--demo-light" id="srcMapExpl">Explanation</span>
+                </div>
+                <p id="srcMapNote" style="font-size: var(--text-xs); color: var(--text-secondary);"></p>
+              </div>
+
+              <div class="upload-grid" id="advSourcesGrid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Processing Uploaded Files Modal -->
+  <div class="modal-backdrop" id="procFilesModal" role="dialog" aria-modal="true" aria-labelledby="procFilesTitle" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal__close" id="procFilesClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal__eyebrow"><span class="badge badge--demo-light">Temporary Browser Memory</span></div>
+      <h2 class="modal__title" id="procFilesTitle">Uploaded Files</h2>
+      <div class="modal__meta" id="procFilesModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Medical Terminology Glossary Modal -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal__close" id="glossaryCloseBtn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal__eyebrow"><span class="badge badge--demo-light">Educational Glossary</span></div>
+      <h2 class="modal__title" id="glossaryModalTitle">Term</h2>
+      <p class="modal__body"><strong>Simple Meaning:</strong> <span id="glossarySimple"></span></p>
+      <div class="modal__meta">
+        <strong>Technical Context:</strong> <span id="glossaryTech"></span><br /><br />
+        <strong>Why It Is Used:</strong> <span id="glossaryUsage"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4 Accessible Explainability Tooltip Popover -->
+  <div class="tooltip-popover" id="explainTooltipPopover" role="tooltip" hidden>
+    <div style="font-weight: 700; color: var(--cyan-300); margin-bottom: 4px;" id="tooltipPopTitle">Term</div>
+    <div id="tooltipPopSimple" style="margin-bottom: 6px;"></div>
+    <div style="color: var(--text-on-dark-muted); font-size: 0.7rem;" id="tooltipPopTech"></div>
+  </div>
+
+  <script type="module">
+    import { initAppShell } from './js/app-shell.js';
+    import { initUploadWorkspace } from './js/upload.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      if (initAppShell()) {
+        initUploadWorkspace();
+      }
+    });
+  </script>
+</body>
+</html>

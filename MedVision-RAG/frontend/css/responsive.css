@@ -1,0 +1,132 @@
+/* ==========================================================================
+   MedX AI — Responsive Breakpoints
+   Zero horizontal overflow across Desktop, Laptop, Tablet, and Mobile.
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .hero__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .hero__content {
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .hero__description,
+  .hero__ctas,
+  .hero__trust-badges {
+    margin-inline: auto;
+    justify-content: center;
+  }
+
+  .hero-float-card--1 { left: 10px; }
+  .hero-float-card--2 { left: 10px; }
+  .hero-float-card--3 { right: 10px; }
+  .hero-float-card--4 { right: 10px; }
+
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .timeline::before {
+    display: none;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .navbar__links,
+  .navbar__actions {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .trust-strip__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .problem__grid,
+  .pipeline-tracks,
+  .safety-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-fusion {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .feature-card,
+  .feature-card--wide,
+  .feature-card--featured {
+    grid-column: span 6;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .hero {
+    padding-top: calc(var(--navbar-height) + var(--space-10));
+    padding-bottom: var(--space-12);
+  }
+
+  .hero-stage {
+    min-height: auto;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero-stage__connections {
+    display: none;
+  }
+
+  .hero-float-card {
+    position: static;
+    width: 100%;
+    max-width: 390px;
+  }
+
+  .trust-strip__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .problem__pain-list,
+  .synthesis-diagram__inputs,
+  .timeline,
+  .tech-grid,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card,
+  .feature-card--wide,
+  .feature-card--featured {
+    grid-column: span 12;
+  }
+
+  .timeline-detail,
+  .pipeline-detail-panel,
+  .safety-banner {
+    flex-direction: column;
+  }
+
+  .cta-box {
+    padding: var(--space-12) var(--space-6);
+  }
+}

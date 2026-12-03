@@ -1,0 +1,148 @@
+/* ==========================================================================
+   MedX AI — Design System Variables
+   Master specification tokens for colors, typography, spacing, and elevation.
+   ========================================================================== */
+
+:root {
+  /* Primary Brand Colors */
+  --primary-900: #062B49;
+  --primary-800: #073B63;
+  --primary-700: #0A4F7A;
+  --primary-600: #0B628F;
+  --primary-500: #087EA4;
+
+  /* Cyan AI Accents */
+  --cyan-500: #19B5D8;
+  --cyan-400: #36C7E5;
+  --cyan-300: #73DDF0;
+
+  /* Teal Verification Accents */
+  --teal-500: #159A9C;
+  --teal-400: #35BFC0;
+
+  /* Light Backgrounds & Surfaces */
+  --background: #F7FAFC;
+  --surface: #FFFFFF;
+  --surface-soft: #F1F7FA;
+  --surface-blue: #EEF7FB;
+  --surface-cyan: #E7F8FC;
+
+  /* Dark Section Surfaces */
+  --dark-bg: #061E32;
+  --dark-surface: #092A43;
+  --dark-surface-2: #0D3856;
+
+  /* Typography Colors */
+  --text-primary: #0B2239;
+  --text-secondary: #536779;
+  --text-muted: #8193A3;
+  --text-white: #FFFFFF;
+  --text-on-dark-muted: #9FB4C7;
+
+  /* Status Colors */
+  --success: #159A73;
+  --success-soft: #E8F8F2;
+  --warning: #E59A23;
+  --warning-soft: #FFF6E5;
+  --error: #D9535B;
+  --error-soft: #FDECEE;
+  --info: #3185C7;
+  --info-soft: #EAF4FC;
+
+  /* Borders */
+  --border-light: rgba(7, 59, 99, 0.08);
+  --border-medium: rgba(7, 59, 99, 0.14);
+  --border-cyan: rgba(25, 181, 216, 0.35);
+  --border-dark: rgba(255, 255, 255, 0.1);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #073B63 0%, #0B628F 55%, #19B5D8 100%);
+  --gradient-hero: linear-gradient(135deg, #F7FAFC 0%, #EEF7FB 50%, #E7F8FC 100%);
+  --gradient-ai-card: linear-gradient(135deg, rgba(7, 59, 99, 0.98) 0%, rgba(11, 98, 143, 0.95) 100%);
+  --gradient-cyan-glow: radial-gradient(circle, rgba(25, 181, 216, 0.22) 0%, transparent 65%);
+
+  /* Typography Families */
+  --font-sans: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope', 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+
+  /* Responsive Typography Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.75rem;     /* 28px */
+  --text-4xl: clamp(2.125rem, 3.6vw, 3rem);     /* 34px - 48px */
+  --text-5xl: clamp(2.25rem, 4.6vw, 4.125rem);  /* 36px - 66px */
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Line Heights */
+  --leading-tight: 1.12;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.12em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+
+  /* Container Widths */
+  --container-max: 1240px;
+  --container-narrow: 920px;
+  --navbar-height: 76px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 2px 8px rgba(7, 59, 99, 0.04);
+  --shadow-sm: 0 4px 16px rgba(7, 59, 99, 0.05);
+  --shadow-md: 0 10px 35px rgba(7, 59, 99, 0.08);
+  --shadow-lg: 0 20px 60px rgba(7, 59, 99, 0.12);
+  --shadow-cyan: 0 12px 32px rgba(25, 181, 216, 0.22);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 180ms var(--ease-in-out);
+  --transition-base: 280ms var(--ease-out);
+  --transition-slow: 500ms var(--ease-out);
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-sticky: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+}

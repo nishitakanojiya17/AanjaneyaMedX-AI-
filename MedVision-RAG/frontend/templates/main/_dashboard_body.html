@@ -1,0 +1,564 @@
+﻿  <div class="app-shell" id="appShell">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="appSidebar" aria-label="Application Sidebar">
+      <div>
+        <div class="app-sidebar__top">
+          <a href="/" aria-label="MedX AI Landing Page">
+            <img src="/assets/logo/medx-logo-official.jpg" alt="MedX AI" class="app-sidebar__logo brand-logo-img" style="height:38px;" />
+          </a>
+          <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-expanded="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace Navigation">
+          <button type="button" class="sidebar-nav__item is-active" data-dash-view="home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="sidebar-nav__label" data-i18n="dashboard">Dashboard</span>
+          </button>
+
+          <a href="/upload" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="sidebar-nav__label" data-i18n="newAnalysis">New Analysis</span>
+          </a>
+
+          <button type="button" class="sidebar-nav__item" data-dash-view="cases">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="sidebar-nav__label" data-i18n="caseManagement">Case Management</span>
+          </button>
+
+          <a href="/history" class="sidebar-nav__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="sidebar-nav__label" data-i18n="analysisHistory">Analysis History</span>
+          </a>
+
+          <button type="button" class="sidebar-nav__item" data-dash-view="reports">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="sidebar-nav__label" data-i18n="reportCenter">Report Center</span>
+          </button>
+
+          <button type="button" class="sidebar-nav__item" data-dash-view="compare">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+            <span class="sidebar-nav__label" data-i18n="caseComparison">Case Comparison</span>
+          </button>
+
+          <div class="sidebar-nav__divider" role="separator"></div>
+
+          <button type="button" class="sidebar-nav__item" data-dash-view="settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="sidebar-nav__label" data-i18n="settingsProfile">Settings &amp; Profile</span>
+          </button>
+
+          <button type="button" class="sidebar-nav__item" data-dash-view="help">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span class="sidebar-nav__label" data-i18n="helpSupport">Help &amp; Support</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-profile dropdown-wrap">
+        <button type="button" class="sidebar-profile__btn" id="sidebarProfileBtn" aria-expanded="false" aria-haspopup="true">
+          <span class="avatar" aria-hidden="true">DU</span>
+          <div class="sidebar-profile__meta">
+            <div class="sidebar-profile__name" data-profile-name>Demo User</div>
+            <div class="sidebar-profile__role" data-profile-role>Demo Account</div>
+          </div>
+        </button>
+        <div class="dropdown-menu" id="sidebarProfileMenu" style="bottom: calc(100% + 8px); top: auto; left: 16px; right: 16px; width: auto;">
+          <button type="button" class="dropdown-menu__item" data-dash-view="settings">Settings &amp; Profile</button>
+          <button type="button" class="dropdown-menu__item dropdown-menu__item--danger" data-logout-btn>Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-header__left">
+          <button type="button" class="app-mobile-menu-btn" id="appMobileMenuBtn" aria-label="Toggle navigation sidebar" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <span>MedX AI</span>
+            <span aria-hidden="true">/</span>
+            <strong id="breadcrumbCurrent">Dashboard</strong>
+          </nav>
+        </div>
+
+        <div class="app-header__actions">
+          <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">HI • हिंदी</button>
+          </div>
+          <div class="dropdown-wrap">
+            <button type="button" class="icon-btn" id="helpHeaderBtn" aria-label="Help information" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </button>
+            <div class="dropdown-menu" id="helpHeaderMenu">
+              <div class="dropdown-menu__header">
+                <div style="font-size: var(--text-xs); font-weight: 700; color: var(--primary-900);">Prototype Guide</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">Create a demo case, upload an X-ray, and explore results.</div>
+              </div>
+              <button type="button" class="dropdown-menu__item" data-dash-view="help">Open Help &amp; Support</button>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button type="button" class="icon-btn" id="notificationsBtn" aria-label="Notifications" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <div class="dropdown-menu" id="notificationsMenu" style="width: 280px;"></div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button type="button" class="btn btn--secondary btn--sm" id="headerProfileBtn" aria-expanded="false">
+              <span data-profile-name>Demo User</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu" id="headerProfileMenu">
+              <div class="dropdown-menu__header">
+                <div style="font-size: var(--text-sm); font-weight: 700; color: var(--primary-900);" data-profile-name>Demo User</div>
+                <div style="font-size: var(--text-xs); color: var(--text-muted);" data-profile-role>Demo Account</div>
+              </div>
+              <button type="button" class="dropdown-menu__item" data-dash-view="settings">Profile &amp; Settings</button>
+              <button type="button" class="dropdown-menu__item dropdown-menu__item--danger" data-logout-btn>Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ===============================================================
+             View 1: Dashboard Home
+             =============================================================== -->
+        <section data-view-panel="home">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6);">
+            <div>
+              <h1 style="font-size: clamp(1.75rem, 2.8vw, 2.25rem); margin-bottom: 6px;" data-i18n="dashWelcome">Welcome to MedX AI</h1>
+              <p style="color: var(--text-secondary);" data-i18n="dashSubtitle">Your workspace for simulated medical image analysis, explainability, and report management.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+              <a href="/upload" class="btn btn--primary" data-i18n="startNewAnalysis">Start New Analysis</a>
+              <button type="button" class="btn btn--secondary" data-dash-view="cases" data-i18n="manageCases">Manage Cases</button>
+              <a href="/history" class="btn btn--secondary" data-i18n="analysisHistory">Analysis History</a>
+            </div>
+          </div>
+
+          <!-- Onboarding Guide -->
+          <div class="onboarding-steps" aria-label="Quick Start Guide">
+            <div class="onboarding-step">
+              <span class="badge badge--demo-light" style="margin-bottom: 6px;">Step 1</span>
+              <div style="font-weight:700; color:var(--primary-900); margin-bottom:2px;">Create / Select Case</div>
+              <div style="color:var(--text-secondary);">Start with a demo patient profile in Case Management or Upload.</div>
+            </div>
+            <div class="onboarding-step">
+              <span class="badge badge--demo-light" style="margin-bottom: 6px;">Step 2</span>
+              <div style="font-weight:700; color:var(--primary-900); margin-bottom:2px;">Upload X-ray &amp; Report</div>
+              <div style="color:var(--text-secondary);">Drag-and-drop a chest X-ray and optional medical report.</div>
+            </div>
+            <div class="onboarding-step">
+              <span class="badge badge--demo-light" style="margin-bottom: 6px;">Step 3</span>
+              <div style="font-weight:700; color:var(--primary-900); margin-bottom:2px;">Explore Explainability</div>
+              <div style="color:var(--text-secondary);">Inspect Grad-CAM, Knowledge Graph, and Evidence Map.</div>
+            </div>
+            <div class="onboarding-step">
+              <span class="badge badge--demo-light" style="margin-bottom: 6px;">Step 4</span>
+              <div style="font-weight:700; color:var(--primary-900); margin-bottom:2px;">Save &amp; Compare</div>
+              <div style="color:var(--text-secondary);">Save demo reports and compare completed cases side by side.</div>
+            </div>
+          </div>
+
+          <!-- Welcome Banner -->
+          <div class="dash-welcome-banner">
+            <div>
+              <span class="badge badge--demo">Demo Prototype • Stored Locally in Browser</span>
+              <h2 class="dash-welcome-banner__title">Understand Your Medical Information</h2>
+              <p class="dash-welcome-banner__desc">
+                Jump straight into a new analysis or open the Explainability Center on your latest completed demo case.
+              </p>
+              <div class="dash-welcome-banner__actions">
+                <a href="/upload" class="btn btn--cyan">Start New Analysis</a>
+                <a href="#" class="btn btn--dark-outline" id="quickExplainabilityBtn">Open Explainability Center</a>
+              </div>
+            </div>
+
+            <div class="dash-welcome-visual" aria-hidden="true">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <span style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan-300);">Patient Journey</span>
+                <span class="badge badge--demo">Demo</span>
+              </div>
+              <div style="font-size: var(--text-xs); color: rgba(255,255,255,0.86); line-height: 1.6;">
+                Cases, saved reports, and preferences persist locally in your browser's <code>localStorage</code> for seamless revisiting.
+              </div>
+            </div>
+          </div>
+
+          <!-- Demo Statistics -->
+          <div class="dash-stats-header">
+            <h2 style="font-size: var(--text-lg);">Workspace Overview</h2>
+            <span class="badge badge--demo-light">Demo Statistics (Not Clinical Metrics)</span>
+          </div>
+
+          <div class="dash-stats-grid">
+            <div class="stat-card">
+              <div class="stat-card__top"><span class="stat-card__label">Total Demo Cases</span><span class="badge badge--demo-light" style="font-size: 0.625rem;">Demo</span></div>
+              <div class="stat-card__value" id="statTotalCases">0</div>
+              <div class="stat-card__meta">Stored in localStorage</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__top"><span class="stat-card__label">Completed Analyses</span><span class="badge badge--demo-light" style="font-size: 0.625rem;">Demo</span></div>
+              <div class="stat-card__value" id="statCompletedCases">0</div>
+              <div class="stat-card__meta">Ready to revisit</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__top"><span class="stat-card__label">Draft Cases</span><span class="badge badge--demo-light" style="font-size: 0.625rem;">Demo</span></div>
+              <div class="stat-card__value" id="statDraftCases">0</div>
+              <div class="stat-card__meta">Awaiting file upload</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__top"><span class="stat-card__label">Saved Demo Reports</span><span class="badge badge--demo-light" style="font-size: 0.625rem;">Demo</span></div>
+              <div class="stat-card__value" id="statSavedReports">0</div>
+              <div class="stat-card__meta">Available in Report Center</div>
+            </div>
+          </div>
+
+          <!-- Recently Accessed Cases, Recent Reports & Activity -->
+          <div class="dash-grid-2">
+            <div class="panel-card">
+              <div class="panel-card__header">
+                <h3 class="panel-card__title">Recently Accessed Cases</h3>
+                <button type="button" class="btn btn--secondary btn--sm" data-dash-view="cases">View All</button>
+              </div>
+              <div class="activity-list" id="dashRecentCasesList"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card__header">
+                <h3 class="panel-card__title">Recent Activity &amp; Reports</h3>
+                <button type="button" class="btn btn--secondary btn--sm" data-dash-view="reports">Report Center</button>
+              </div>
+              <div class="activity-list" id="dashActivityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             View 2: Case Management
+             =============================================================== -->
+        <section data-view-panel="cases" hidden>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-4); margin-bottom:var(--space-6);">
+            <div>
+              <span class="badge badge--demo-light" style="margin-bottom:6px;">Stored Locally in Browser Only</span>
+              <h2 style="font-size: var(--text-2xl);">Demo Case Management</h2>
+              <p style="font-size:var(--text-sm); color:var(--text-secondary);">Create, edit, search, and organize demo cases. Do not enter real personal identifiers.</p>
+            </div>
+            <button type="button" class="btn btn--primary" id="openNewCaseModalBtn">+ Create Demo Case</button>
+          </div>
+
+          <div class="panel-card" style="margin-bottom: var(--space-6); padding: var(--space-4) var(--space-5);">
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-3); align-items:center;">
+              <input type="search" class="search-input" id="casesSearchInput" placeholder="Search by Patient Display Name or Case ID..." style="flex:1; min-width:220px;" />
+              <select id="casesStatusFilter" class="form-input" style="width:auto; height:38px;" aria-label="Filter by case status">
+                <option value="all">All Statuses</option>
+                <option value="Draft">Draft</option>
+                <option value="Uploaded">Uploaded</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Archived">Archived</option>
+              </select>
+              <select id="casesSortSelect" class="form-input" style="width:auto; height:38px;" aria-label="Sort cases">
+                <option value="newest">Sort: Newest</option>
+                <option value="oldest">Sort: Oldest</option>
+                <option value="name">Sort: Patient Name</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cards-grid-3" id="casesGrid"></div>
+        </section>
+
+        <!-- ===============================================================
+             View 3: Report Management Center
+             =============================================================== -->
+        <section data-view-panel="reports" hidden>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-4); margin-bottom:var(--space-6);">
+            <div>
+              <span class="badge badge--demo-light" style="margin-bottom:6px;">DEMONSTRATION REPORTS — NOT A MEDICAL DIAGNOSIS</span>
+              <h2 style="font-size: var(--text-2xl);">Report Management Center</h2>
+              <p style="font-size:var(--text-sm); color:var(--text-secondary);">Preview, rename, print, export, or delete saved demonstration reports.</p>
+            </div>
+            <input type="search" class="search-input" id="reportsSearchInput" placeholder="Search reports by title or Case ID..." />
+          </div>
+
+          <div class="cards-grid-3" id="reportsCenterGrid"></div>
+        </section>
+
+        <!-- ===============================================================
+             View 4: Case Comparison
+             =============================================================== -->
+        <section data-view-panel="compare" hidden>
+          <div class="results-disclaimer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>DEMONSTRATION COMPARISON:</strong> Side-by-side comparisons use simulated demo data only. Differences shown do not represent disease progression, treatment response, or clinical conclusions.
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom: var(--space-6);">
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-4); align-items:flex-end;">
+              <div class="form-field" style="flex:1; min-width:220px;">
+                <label for="compareCaseA" class="form-label">Select Demo Case A</label>
+                <select id="compareCaseA" class="form-input"></select>
+              </div>
+              <div class="form-field" style="flex:1; min-width:220px;">
+                <label for="compareCaseB" class="form-label">Select Demo Case B</label>
+                <select id="compareCaseB" class="form-input"></select>
+              </div>
+            </div>
+          </div>
+
+          <div id="compareResultsContainer"></div>
+        </section>
+
+        <!-- ===============================================================
+             View 5: User Profile & Settings
+             =============================================================== -->
+        <section data-view-panel="settings" hidden>
+          <div class="dash-grid-2">
+            <div class="panel-card">
+              <h2 class="panel-card__title" style="margin-bottom: var(--space-4);">Demo Profile &amp; Preferences</h2>
+              <form id="profileSettingsForm" class="auth-form">
+                <div class="form-field">
+                  <label for="displayName" class="form-label">Display Name</label>
+                  <input type="text" id="displayName" name="displayName" class="form-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="demoRole" class="form-label">Demo Role</label>
+                  <select id="demoRole" name="demoRole" class="form-input">
+                    <option value="Student">Student</option>
+                    <option value="Researcher">Researcher</option>
+                    <option value="Healthcare Professional">Healthcare Professional</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="preferredLang" class="form-label" data-i18n="preferredLangLabel">Preferred Language</label>
+                  <select id="preferredLang" name="preferredLang" class="form-input">
+                    <option value="en">EN — English</option>
+                    <option value="hi">HI — हिंदी</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="preferredMode" class="form-label" data-i18n="preferredModeLabel">Preferred Results Interface Mode</label>
+                  <select id="preferredMode" name="preferredMode" class="form-input">
+                    <option value="patient">Patient Mode (Plain-Language)</option>
+                    <option value="technical">Technical Mode (Detailed View)</option>
+                  </select>
+                </div>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="notifyEvents" name="notifyEvents" />
+                  <span>Enable frontend demo event notifications</span>
+                </label>
+                <button type="submit" class="btn btn--primary">Save Preferences</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h2 class="panel-card__title" style="margin-bottom: var(--space-3);">Privacy &amp; Demo Data Management</h2>
+              <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-5);">
+                MedX AI is a frontend-only prototype. Demo cases, saved reports, and preferences are stored strictly in your browser's <code>localStorage</code> and are never transmitted to any external server.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-3); margin-bottom: var(--space-6);">
+                <button type="button" class="btn btn--secondary" id="restoreDemoDataBtn">Restore Sample Demo Data</button>
+                <button type="button" class="btn btn--ghost" style="color:var(--error);" id="clearDemoDataBtn">Clear All Demo Data</button>
+              </div>
+              <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-light);">
+                <button type="button" class="btn btn--secondary btn--sm" data-logout-btn>Sign Out of Demo Session</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             View 6: Help & Support
+             =============================================================== -->
+        <section data-view-panel="help" hidden>
+          <div class="panel-card">
+            <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Help &amp; Prototype Safety</h2>
+            <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">
+              MedX AI is an AI research and decision-support prototype. It does not provide medical diagnosis and is not a replacement for a qualified healthcare professional.
+            </p>
+            <a href="/" class="btn btn--secondary btn--sm">Read Safety Principles</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Case Create / Edit Modal -->
+  <div class="modal-backdrop" id="caseFormModal" role="dialog" aria-modal="true" aria-labelledby="caseFormModalTitle" aria-hidden="true">
+    <div class="modal" style="max-width: 580px;">
+      <button type="button" class="modal__close" id="caseFormCloseBtn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal__eyebrow"><span class="badge badge--demo-light">Local Browser Demo Only</span></div>
+      <h2 class="modal__title" id="caseFormModalTitle">Create New Demo Case</h2>
+      <form id="caseForm" class="auth-form" style="gap: var(--space-4);">
+        <div class="form-field">
+          <label for="caseTitle" class="form-label">Case Title *</label>
+          <input type="text" id="caseTitle" name="caseTitle" class="form-input" placeholder="e.g., Chest X-Ray Educational Review" required />
+        </div>
+        <div style="display:grid; grid-template-columns: 1.3fr 0.7fr 0.9fr; gap: 10px;">
+          <div class="form-field">
+            <label for="patientName" class="form-label">Patient Display Name / Initials *</label>
+            <input type="text" id="patientName" name="patientName" class="form-input" placeholder="e.g., Demo Patient D" required />
+          </div>
+          <div class="form-field">
+            <label for="patientAge" class="form-label">Age (Opt)</label>
+            <input type="number" id="patientAge" name="patientAge" class="form-input" min="0" max="120" placeholder="45" />
+          </div>
+          <div class="form-field">
+            <label for="patientSex" class="form-label">Sex (Opt)</label>
+            <select id="patientSex" name="patientSex" class="form-input">
+              <option value="">Unspecified</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-field">
+            <label for="imageType" class="form-label">Medical Image Type</label>
+            <select id="imageType" name="imageType" class="form-input">
+              <option value="Chest X-ray (PA)">Chest X-ray (PA)</option>
+              <option value="Chest X-ray (AP)">Chest X-ray (AP)</option>
+              <option value="Chest X-ray (Lateral)">Chest X-ray (Lateral)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="caseStatus" class="form-label">Status</label>
+            <select id="caseStatus" name="caseStatus" class="form-input">
+              <option value="Draft">Draft</option>
+              <option value="Uploaded">Uploaded</option>
+              <option value="Completed">Completed</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="caseDesc" class="form-label">Description (Optional)</label>
+          <input type="text" id="caseDesc" name="caseDesc" class="form-input" placeholder="Short demo notes..." />
+        </div>
+        <div class="form-field">
+          <label for="clinicalReport" class="form-label">Optional Clinical Report Text</label>
+          <textarea id="clinicalReport" name="clinicalReport" class="form-input" style="height:74px; padding-top:10px;" placeholder="Optional sample report excerpt..."></textarea>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--secondary" id="caseFormCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Demo Case</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Preview Modal -->
+  <div class="modal-backdrop" id="reportPreviewModal" role="dialog" aria-modal="true" aria-labelledby="reportPreviewTitle" aria-hidden="true">
+    <div class="modal" style="max-width: 640px;">
+      <button type="button" class="modal__close" id="reportPreviewClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal__eyebrow"><span class="badge badge--demo-light">Report Preview</span></div>
+      <h2 class="modal__title" id="reportPreviewTitle">Demonstration Report</h2>
+      <div id="reportPreviewBody" style="max-height: 55vh; overflow-y: auto; margin-bottom: var(--space-5);"></div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" id="reportPreviewPrintBtn">Print</button>
+        <button type="button" class="btn btn--primary" id="reportPreviewDownloadBtn">Download HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initAppShell, initDashboardViews } from './js/app-shell.js';
+    import { getCases, getReports, getNotifications } from './js/storage-demo.js';
+    import { initCaseManagement } from './js/cases.js';
+    import { initReportCenter } from './js/reports-center.js';
+    import { initCaseComparison } from './js/comparison.js';
+    import { initSettingsPanel } from './js/settings.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!initAppShell()) return;
+      initDashboardViews();
+
+      const refreshDashboardSummary = () => {
+        const cases = getCases();
+        const reports = getReports();
+        const notifications = getNotifications();
+        const completed = cases.filter((c) => c.status === 'Completed');
+        const drafts = cases.filter((c) => c.status === 'Draft');
+
+        const setTxt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(val);
+        };
+        setTxt('statTotalCases', cases.length);
+        setTxt('statCompletedCases', completed.length);
+        setTxt('statDraftCases', drafts.length);
+        setTxt('statSavedReports', reports.length);
+
+        const explainBtn = document.getElementById('quickExplainabilityBtn');
+        if (explainBtn) {
+          explainBtn.href = completed.length > 0
+            ? `upload.html?viewCase=${encodeURIComponent(completed[0].id)}`
+            : 'upload.html';
+        }
+
+        const recentCasesEl = document.getElementById('dashRecentCasesList');
+        if (recentCasesEl) {
+          const topCases = cases.slice(0, 3);
+          recentCasesEl.innerHTML = topCases.length === 0
+            ? '<div class="empty-state-box"><p class="empty-state-box__desc" style="margin-bottom:0;">No demo cases yet.</p></div>'
+            : topCases.map((c) => `
+                <div class="activity-item">
+                  <div>
+                    <div class="activity-item__title">${c.id} • ${c.caseTitle}</div>
+                    <div class="activity-item__time">${c.patientName} • ${c.status} (Demo)</div>
+                  </div>
+                  <a href="${c.status === 'Completed' ? `upload.html?viewCase=${encodeURIComponent(c.id)}` : `upload.html?caseId=${encodeURIComponent(c.id)}`}" class="btn btn--secondary btn--sm">Open</a>
+                </div>
+              `).join('');
+        }
+
+        const activityEl = document.getElementById('dashActivityList');
+        if (activityEl) {
+          const topNotifs = notifications.slice(0, 4);
+          activityEl.innerHTML = topNotifs.length === 0
+            ? '<div class="empty-state-box"><p class="empty-state-box__desc" style="margin-bottom:0;">No recent activity.</p></div>'
+            : topNotifs.map((n) => `
+                <div class="activity-item">
+                  <div>
+                    <div class="activity-item__title">${n.title}</div>
+                    <div class="activity-item__time">${n.time}</div>
+                  </div>
+                  <span class="badge badge--teal">Event</span>
+                </div>
+              `).join('');
+        }
+      };
+
+      const caseMgr = initCaseManagement(() => {
+        refreshDashboardSummary();
+        compareMgr?.renderComparison();
+      });
+      const repMgr = initReportCenter(() => refreshDashboardSummary());
+      const compareMgr = initCaseComparison();
+
+      initSettingsPanel(() => {
+        refreshDashboardSummary();
+        caseMgr?.renderCases();
+        repMgr?.renderReports();
+        compareMgr?.renderComparison();
+      });
+
+      refreshDashboardSummary();
+    });
+  </script>

@@ -1,0 +1,232 @@
+/* ==========================================================================
+   MedX AI — Animations & Motion System
+   Includes entrance sequence, scroll reveals, scan line, particles, reduced motion.
+   ========================================================================== */
+
+/* Scroll-triggered Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Children */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 550ms var(--ease-out),
+    transform 550ms var(--ease-out);
+}
+
+[data-stagger].is-visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+[data-stagger].is-visible > *:nth-child(2) { transition-delay: 90ms; opacity: 1; transform: translateY(0); }
+[data-stagger].is-visible > *:nth-child(3) { transition-delay: 180ms; opacity: 1; transform: translateY(0); }
+[data-stagger].is-visible > *:nth-child(4) { transition-delay: 270ms; opacity: 1; transform: translateY(0); }
+[data-stagger].is-visible > *:nth-child(5) { transition-delay: 360ms; opacity: 1; transform: translateY(0); }
+[data-stagger].is-visible > *:nth-child(6) { transition-delay: 450ms; opacity: 1; transform: translateY(0); }
+
+/* Hero Entrance Sequence */
+.hero-animate-text {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 600ms var(--ease-out) 80ms forwards;
+}
+
+.hero-animate-visual {
+  opacity: 0;
+  transform: scale(0.95) translateY(16px);
+  animation: heroVisualIn 700ms var(--ease-out) 240ms forwards;
+}
+
+.hero-float-card {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+
+.hero-stage.is-animated .hero-float-card--1 {
+  animation: floatCardIn 550ms var(--ease-out) 550ms forwards, gentleFloat 5s ease-in-out 1.2s infinite;
+}
+
+.hero-stage.is-animated .hero-float-card--2 {
+  animation: floatCardIn 550ms var(--ease-out) 720ms forwards, gentleFloatAlt 5.6s ease-in-out 1.4s infinite;
+}
+
+.hero-stage.is-animated .hero-float-card--3 {
+  animation: floatCardIn 550ms var(--ease-out) 880ms forwards, gentleFloat 4.8s ease-in-out 1.6s infinite;
+}
+
+.hero-stage.is-animated .hero-float-card--4 {
+  animation: floatCardIn 550ms var(--ease-out) 1020ms forwards;
+}
+
+/* X-ray Scanning Beam */
+.xray-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--cyan-400) 20%, #FFFFFF 50%, var(--cyan-400) 80%, transparent 100%);
+  box-shadow: 0 0 18px 4px rgba(25, 181, 216, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-stage.is-animated .xray-scan-line {
+  animation: xrayScan 3.6s ease-in-out 450ms infinite;
+}
+
+/* Grad-CAM Fade-In */
+.xray-gradcam-layer {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+
+.hero-stage.is-gradcam-ready .xray-gradcam-layer {
+  opacity: 0.78;
+}
+
+.hero-stage.is-gradcam-hidden .xray-gradcam-layer {
+  opacity: 0 !important;
+}
+
+/* SVG Connection Lines Flow */
+.svg-flow-line {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.2s linear infinite;
+}
+
+/* Pulse Dot */
+.pulse-dot {
+  position: relative;
+}
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background-color: var(--cyan-400);
+  opacity: 0.4;
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Keyframes */
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroVisualIn {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatCardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes gentleFloatAlt {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes xrayScan {
+  0% {
+    top: 6%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    top: 92%;
+    opacity: 0;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(10px, -16px);
+    opacity: 0.75;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  [data-stagger] > *,
+  .hero-animate-text,
+  .hero-animate-visual,
+  .hero-float-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .xray-scan-line,
+  .hero-particles {
+    display: none !important;
+  }
+}

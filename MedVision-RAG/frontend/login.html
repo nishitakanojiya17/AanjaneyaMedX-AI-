@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — MedX AI</title>
+  <link rel="icon" href="assets/logo/medx-logo-official.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <!-- Left Column: Brand Presentation & Animated Medical Visual -->
+    <section class="auth-showcase" aria-label="MedX AI Overview">
+      <div class="auth-showcase__grid" aria-hidden="true"></div>
+      <div class="auth-showcase__glow" aria-hidden="true"></div>
+
+      <div class="auth-showcase__top">
+        <a href="index.html" class="brand-logo-pill" aria-label="Return to MedX AI landing page">
+          <img src="assets/logo/medx-logo-official.jpg" alt="MedX AI Logo" />
+        </a>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">HI</button>
+          </div>
+          <a href="index.html" class="auth-showcase__back">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span data-i18n="backToHome">Back to Home</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="auth-showcase__content">
+        <span class="badge badge--demo" style="margin-bottom: var(--space-4);">MedVision-RAG • Prototype</span>
+        <h1 class="auth-showcase__title" data-i18n="loginWelcome">Welcome to MedX AI</h1>
+        <p class="auth-showcase__desc" data-i18n="loginWelcomeDesc">
+          Understand your medical reports through AI-assisted analysis, explainable insights and evidence-grounded information.
+        </p>
+
+        <div class="auth-visual-card">
+          <div class="auth-visual-card__scan" aria-hidden="true">
+            <div class="xray-scan-line"></div>
+            <svg width="86" height="94" viewBox="0 0 100 110" fill="none">
+              <rect x="46" y="10" width="8" height="86" rx="4" fill="#73DDF0" fill-opacity="0.24" />
+              <path d="M44 24 C26 24, 14 40, 12 64 C10 82, 18 92, 28 94 C38 96, 44 88, 44 76 Z" fill="#19B5D8" fill-opacity="0.16" stroke="#73DDF0" stroke-opacity="0.5" stroke-width="1.5" />
+              <path d="M56 24 C74 24, 86 40, 88 64 C90 82, 82 92, 72 94 C62 96, 56 88, 56 76 Z" fill="#19B5D8" fill-opacity="0.16" stroke="#73DDF0" stroke-opacity="0.5" stroke-width="1.5" />
+              <circle cx="62" cy="64" r="18" fill="#F59E0B" fill-opacity="0.28" />
+            </svg>
+          </div>
+          <div class="auth-visual-card__info">
+            <h3>Multimodal Evidence Workspace</h3>
+            <p>Sample chest X-ray &amp; report preparation with transparent visual grounding.</p>
+            <div class="auth-visual-pills">
+              <span class="auth-visual-pill">Explainable AI</span>
+              <span class="auth-visual-pill">Grad-CAM</span>
+              <span class="auth-visual-pill">Medical RAG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-showcase__trust">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Evidence Grounded
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Browser-Only Demo Session
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Not a Diagnostic Tool
+        </span>
+      </div>
+    </section>
+
+    <!-- Right Column: Clean Sign-In Card -->
+    <section class="auth-form-panel" aria-label="Sign In Form">
+      <div class="auth-card">
+        <div class="auth-card__header">
+          <span class="badge badge--demo-light">Demo Authentication</span>
+          <h2 class="auth-card__title" data-i18n="loginTitle">Sign In</h2>
+          <p class="auth-card__subtitle" data-i18n="loginSub">Access your medical analysis workspace.</p>
+        </div>
+
+        <div id="logoutNotice" class="auth-demo-note" style="margin-top: 0; margin-bottom: var(--space-5); background-color: var(--success-soft); border-color: rgba(21, 154, 156, 0.3); color: var(--teal-500);" hidden data-i18n="signedOutNotice">
+          You have been signed out of the demo session.
+        </div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-field">
+            <label for="loginEmail" class="form-label" data-i18n="emailLabel">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="form-input"
+              placeholder="demo@medx-ai.org"
+              autocomplete="email"
+              required
+            />
+            <span class="form-error" id="emailError" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="loginPassword" class="form-label" data-i18n="passwordLabel">Password</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-input form-input--with-icon"
+                placeholder="Enter any demo password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="togglePasswordBtn"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="form-error" id="passwordError" role="alert"></span>
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" />
+              <span data-i18n="rememberMe">Remember me</span>
+            </label>
+            <span style="color: var(--text-muted);" data-i18n="noRegNeeded">No registration needed</span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--full" id="signInSubmitBtn" data-i18n="signIn">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-divider">OR</div>
+
+        <button type="button" class="btn btn--cyan btn--lg btn--full" id="demoLoginBtn">
+          <span data-i18n="continueDemo">Continue with Demo</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+
+        <div class="auth-demo-note" data-i18n="demoAuthNote">
+          Demo Authentication — No Real Account Required
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initLoginPage } from './js/auth.js';
+    import { initLanguageSwitcher } from './js/i18n.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      initLanguageSwitcher();
+      initLoginPage();
+    });
+  </script>
+</body>
+</html>

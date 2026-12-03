@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MedX AI (MedVision-RAG) — A multimodal AI research prototype that combines chest X-ray analysis, medical report understanding, and explainable AI in simple language." />
+  <title>MedX AI — Understand Your Medical Reports. See What the AI Sees.</title>
+  <link rel="icon" href="/assets/logo/medx-logo-official.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/reset.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+
+  {# Inject Flask route URLs as JS constants so navigation buttons can redirect correctly #}
+  <script>
+    window.MEDX_ROUTES = {
+      login:    "{{ url_for('auth.login') }}",
+      register: "{{ url_for('auth.register') }}",
+      dashboard: "{{ url_for('dashboard.dashboard') }}",
+      logout:   "{{ url_for('auth.logout') }}"
+    };
+    window.MEDX_USER = {
+      authenticated: {{ 'true' if current_user.is_authenticated else 'false' }},
+      name: {{ ('"' + current_user.name + '"') | safe if current_user.is_authenticated else '"Guest"' }},
+      role: {{ ('"' + current_user.role + '"') | safe if current_user.is_authenticated else '"guest"' }}
+    };
+  </script>
+</head>
+
+<body>
+  {# ─── The original landing page content follows unchanged ─────────── #}
+  {# Only the Sign In / Get Started button handlers are overridden via   #}
+  {# MEDX_ROUTES in main.js                                               #}
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="navbar__brand" aria-label="MedX AI Home">
+        <img src="/assets/logo/medx-logo-official.jpg" alt="MedX AI — MedVision-RAG" class="navbar__logo brand-logo-img" />
+      </a>
+      <nav class="navbar__links" aria-label="Primary Navigation">
+        <a href="#home" class="navbar__link is-active" data-nav-link data-i18n="navHome">Home</a>
+        <a href="#features" class="navbar__link" data-nav-link data-i18n="navFeatures">Features</a>
+        <a href="#how-it-works" class="navbar__link" data-nav-link data-i18n="navHowItWorks">How It Works</a>
+        <a href="#technology" class="navbar__link" data-nav-link data-i18n="navTechnology">Technology</a>
+        <a href="#safety" class="navbar__link" data-nav-link data-i18n="navSafety">Safety</a>
+      </nav>
+      <div class="navbar__actions">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">HI • हिंदी</button>
+        </div>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn--ghost" data-i18n="dashboard">Dashboard</a>
+          <a href="{{ url_for('auth.logout') }}" class="btn btn--primary" data-i18n="logout">Sign Out</a>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" class="btn btn--ghost" data-i18n="signIn">Sign In</a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn--primary" data-i18n="getStarted">Get Started</a>
+        {% endif %}
+      </div>
+      <button type="button" class="navbar__toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-menu__link is-active" data-mobile-link data-i18n="navHome">Home</a>
+      <a href="#features" class="mobile-menu__link" data-mobile-link data-i18n="navFeatures">Features</a>
+      <a href="#how-it-works" class="mobile-menu__link" data-mobile-link data-i18n="navHowItWorks">How It Works</a>
+      <a href="#technology" class="mobile-menu__link" data-mobile-link data-i18n="navTechnology">Technology</a>
+      <a href="#safety" class="mobile-menu__link" data-mobile-link data-i18n="navSafety">Safety</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <div class="lang-switcher" role="group" aria-label="Language Switcher" style="align-self:center; margin-bottom:6px;">
+        <button type="button" class="lang-switcher__btn is-active" data-lang="en" aria-pressed="true">EN — English</button>
+        <button type="button" class="lang-switcher__btn" data-lang="hi" aria-pressed="false">HI — हिंदी</button>
+      </div>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn--secondary btn--lg">Dashboard</a>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn--primary btn--lg">Sign Out</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn--secondary btn--lg" data-i18n="signIn">Sign In</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn--primary btn--lg" data-i18n="getStarted">Get Started</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {# ─── Main content: pulled from the original index.html unchanged ─── #}
+  {# The full landing page sections (hero, trust strip, problem,         #}
+  {# how-it-works, features, pipeline, tech, safety, CTA, footer) are   #}
+  {# preserved by including the existing file.                            #}
+  {% include "main/_index_body.html" %}
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

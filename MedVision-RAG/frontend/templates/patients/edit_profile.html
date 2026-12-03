@@ -1,0 +1,138 @@
+{% extends "patients/_app_shell_base.html" %}
+{% block title %}Edit Profile — MedX AI{% endblock %}
+{% block breadcrumb %}
+  <a href="{{ url_for('patients.my_profile') }}">My Profile</a>
+  <span aria-hidden="true">/</span>
+  <strong>Edit</strong>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:var(--space-6);">
+  <span class="badge badge--demo-light" style="margin-bottom:6px;">Patient Account</span>
+  <h1 style="font-size:clamp(1.5rem,2.4vw,2rem);">Edit My Profile</h1>
+  <p style="color:var(--text-secondary); font-size:var(--text-sm);">
+    All fields are optional. Fill in only what you are comfortable sharing.
+  </p>
+</div>
+
+<div style="max-width:720px;">
+  <div class="panel-card">
+
+    {# Role-lock notice — assures the patient they cannot change their role #}
+    <div class="auth-demo-note" style="margin-bottom:var(--space-6);" role="note">
+      ℹ️ Account details (name, email, role) cannot be changed from this form.
+      Contact support to update your account information.
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('patients.edit_profile') }}"
+          novalidate
+          aria-label="Edit patient profile">
+
+      {{ form.hidden_tag() }}
+
+      {# ── Date of birth ───────────────────────────────────────────── #}
+      <div class="form-field" style="margin-bottom:var(--space-5);">
+        {{ form.date_of_birth.label(class="form-label") }}
+        {{ form.date_of_birth(
+             class="form-input" + (" is-invalid" if form.date_of_birth.errors else ""),
+             value=(profile.date_of_birth.strftime('%Y-%m-%d') if profile.date_of_birth else "")
+           ) }}
+        {% for error in form.date_of_birth.errors %}
+          <span class="form-error" role="alert">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      {# ── Gender ──────────────────────────────────────────────────── #}
+      <div class="form-field" style="margin-bottom:var(--space-5);">
+        {{ form.gender.label(class="form-label") }}
+        {{ form.gender(
+             class="form-input" + (" is-invalid" if form.gender.errors else "")
+           ) }}
+        {% for error in form.gender.errors %}
+          <span class="form-error" role="alert">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      {# ── Blood group ─────────────────────────────────────────────── #}
+      <div class="form-field" style="margin-bottom:var(--space-5);">
+        {{ form.blood_group.label(class="form-label") }}
+        {{ form.blood_group(
+             class="form-input" + (" is-invalid" if form.blood_group.errors else "")
+           ) }}
+        {% for error in form.blood_group.errors %}
+          <span class="form-error" role="alert">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      {# ── Phone ───────────────────────────────────────────────────── #}
+      <div class="form-field" style="margin-bottom:var(--space-5);">
+        {{ form.phone.label(class="form-label") }}
+        {{ form.phone(
+             class="form-input" + (" is-invalid" if form.phone.errors else ""),
+             placeholder="+91 98765 43210",
+             autocomplete="tel"
+           ) }}
+        {% for error in form.phone.errors %}
+          <span class="form-error" role="alert">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      {# ── Address ─────────────────────────────────────────────────── #}
+      <div class="form-field" style="margin-bottom:var(--space-5);">
+        {{ form.address.label(class="form-label") }}
+        {{ form.address(
+             class="form-input" + (" is-invalid" if form.address.errors else ""),
+             placeholder="Street, City, State, PIN Code",
+             autocomplete="street-address",
+             style="height:auto; padding-top:10px; padding-bottom:10px;"
+           ) }}
+        {% for error in form.address.errors %}
+          <span class="form-error" role="alert">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border-light); margin:var(--space-6) 0;" />
+      <p style="font-size:var(--text-sm); font-weight:var(--weight-semibold);
+                color:var(--primary-800); margin-bottom:var(--space-4);">
+        Emergency Contact <span style="font-weight:400; color:var(--text-muted);">(optional)</span>
+      </p>
+
+      {# ── Emergency contact name ──────────────────────────────────── #}
+      <div class="form-field" style="margin-bottom:var(--space-5);">
+        {{ form.emergency_contact_name.label(class="form-label") }}
+        {{ form.emergency_contact_name(
+             class="form-input" + (" is-invalid" if form.emergency_contact_name.errors else ""),
+             placeholder="Full name of emergency contact",
+             autocomplete="off"
+           ) }}
+        {% for error in form.emergency_contact_name.errors %}
+          <span class="form-error" role="alert">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      {# ── Emergency contact phone ─────────────────────────────────── #}
+      <div class="form-field" style="margin-bottom:var(--space-6);">
+        {{ form.emergency_contact_phone.label(class="form-label") }}
+        {{ form.emergency_contact_phone(
+             class="form-input" + (" is-invalid" if form.emergency_contact_phone.errors else ""),
+             placeholder="+91 98765 43210",
+             autocomplete="off"
+           ) }}
+        {% for error in form.emergency_contact_phone.errors %}
+          <span class="form-error" role="alert">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      {# ── Actions ─────────────────────────────────────────────────── #}
+      <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+        {{ form.submit(class="btn btn--primary") }}
+        <a href="{{ url_for('patients.my_profile') }}" class="btn btn--secondary">
+          Cancel
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
+{% endblock %}
